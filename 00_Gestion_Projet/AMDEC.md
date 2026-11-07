@@ -1,0 +1,27 @@
+# AMDEC et analyse des risques — ORION-120
+
+Cotations de 1 à 5. **G** = gravité, **O** = probabilité d'apparition, **D** = difficulté de détection (5 = très difficile à détecter). **C = G × O × D**. On traite en priorité les risques dont C ≥ 40.
+
+## A. AMDEC produit (modes de défaillance de l'avion)
+
+| # | Élément | Défaillance | Effet | Cause | G | O | D | C | Action | C après |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Liaison radio | Perte du signal | Perte de contrôle, crash ou vol hors zone | Distance, obstacle, antenne mal orientée | 5 | 3 | 3 | **45** | Retour au départ INAV par GPS, test de portée au sol, antennes en V | 15 |
+| 2 | Lancer à la main | Main du lanceur touchée par l'hélice | Blessure | Hélice propulsive à l'arrière | 5 | 2 | 4 | **40** | Position de l'hélice et point de prise étudiés en CAO, lancement moteur au ralenti ou mode de lancement automatique INAV | 10 |
+| 3 | Centrage | Centre de gravité trop en arrière | Avion instable, crash au premier vol | Batterie mal placée, mauvaise estimation des masses | 5 | 3 | 2 | 30 | Point neutre calculé avec XFLR5, repère de centrage sur la cabine, vérification avant chaque vol | 10 |
+| 4 | Batterie | Emballement thermique (incendie) | Incendie | Choc, surcharge, décharge trop profonde | 5 | 1 | 4 | 20 | Sac de sécurité, alarme de tension basse, inspection après chaque choc | 10 |
+| 5 | Aile imprimée | Rupture en vol | Crash | Mauvaise adhésion entre les couches, longeron mal collé | 5 | 2 | 4 | **40** | Éprouvettes de traction, essai de chargement de l'aile à 6 g, contrôle visuel | 15 |
+| 6 | Empennage en V | Flottement aéroélastique (vibration) | Rupture de l'empennage | Panneaux trop souples, jeu dans les tringles | 4 | 2 | 4 | 32 | Tringles sans jeu, vitesse maximale limitée, panneaux rigidifiés | 12 |
+| 7 | LW-PLA | Déformation de la structure | Avion vrillé, mauvais comportement en vol | Chaleur (soleil, voiture) | 3 | 3 | 2 | 18 | Couleur claire, rangement à l'ombre, contrôle du vrillage de l'aile | 6 |
+| 8 | Servo | Blocage d'une gouverne | Perte de contrôle | Surcharge, pignon cassé | 4 | 2 | 3 | 24 | Pignons métal, essai des gouvernes avant chaque vol | 12 |
+| 9 | GPS | Position fausse | Retour au départ raté | Mauvaise réception, interférences | 4 | 2 | 3 | 24 | GPS éloigné de l'émetteur vidéo, au moins 8 satellites avant d'armer | 8 |
+
+## B. Risques projet
+
+| Risque | Probabilité | Impact | Plan d'action |
+|---|---|---|---|
+| Crash au premier vol | Élevée | Élevé | Fichiers d'impression prêts pour réimprimer vite, pièces de rechange, aide d'un pilote expérimenté en club |
+| Retard d'impression | Moyenne | Moyen | Imprimer d'abord les pièces les plus critiques, marge de 2 semaines dans le planning |
+| Dépassement de masse | Élevée | Élevé | Bilan de masse tenu à jour, pesée de chaque pièce, marge de 85 g |
+| Dépassement de budget | Moyenne | Moyen | Suivi prévu/réel, matériel réutilisable |
+| Manque de temps (cours) | Moyenne | Élevé | Périmètre de la version 1 réduit au minimum, fonctions avancées en version 2 |
