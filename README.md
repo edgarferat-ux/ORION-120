@@ -2,7 +2,7 @@
 
 > Projet personnel d'ingénierie : conception, dimensionnement aérodynamique, fabrication et essais en vol d'un drone FPV d'endurance de 1,2 m d'envergure.
 
-**Auteur :** Edgar Ferat · **Début :** novembre 2026 · **Statut :** Phase 1 — Étude préliminaire
+**Auteur :** Edgar Ferat · **Début :** novembre 2026 · **Statut :** Phase 2 terminée (Aérodynamique XFLR5 validée) / Phase 3 (CAO SolidWorks) & Dimensionnement propulsion/batterie
 
 ---
 
@@ -77,5 +77,5 @@ Toutes les hypothèses sont centralisées dans [`parametres.py`](02_Aerodynamiqu
 
 ## Outils
 
-Python (NumPy, Matplotlib) · XFLR5 · Fusion 360 / Onshape · Logiciel de découpe 3D (Cura, PrusaSlicer ou Bambu Studio) · INAV Configurator · Git
+Python (NumPy, Matplotlib) · XFLR5 (XFoil, VLM2) · Dassault Systèmes SolidWorks · Logiciel de découpe 3D (Cura, PrusaSlicer ou Bambu Studio) · INAV Configurator · Git / GitHub
 
