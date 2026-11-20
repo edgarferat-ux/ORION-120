@@ -2,23 +2,25 @@
 
 | Version | Date | Statut |
 |---|---|---|
-| 0.1 | 07/11/2026 | Hypothèses initiales, à affiner avec XFLR5 (phase 2) |
+| 0.1 | 07/11/2026 | Hypothèses initiales |
+| 0.2 | 20/11/2026 | Recalibrée : avionique à 10 W, bilan CD0 analytique, clés d'ailes imprimées 3D, centrage XFLR5 |
 
-Résultats produits par [`run_all.py`](scripts/run_all.py) à partir des hypothèses de [`parametres.py`](scripts/parametres.py).
+Résultats produits par [`run_all.py`](scripts/run_all.py) à partir des hypothèses centralisées dans [`parametres.py`](scripts/parametres.py).
 
 ## 1. Hypothèses
 
 | Paramètre | Valeur | Source / justification |
 |---|---|---|
-| Masse max au décollage | 1,10 kg | Bilan de masse (§ 5) avec une marge |
-| CL max avion | 1,10 | Profil à bas Reynolds sans volets, valeur prudente |
-| CD0 | 0,035 | Ordre de grandeur pour un modèle avec pod, poutre et empennage, surfaces imprimées |
-| Facteur d'Oswald e | 0,80 | Aile trapézoïdale, allongement modéré |
+| Masse max au décollage (EX-03) | 1,10 kg | Cible initiale ; voir § 5 pour l'impact batterie 4200 mAh / clés imprimées |
+| CL max avion | 1,10 | SD7037 donne 1,26 en 2D à Re=140k ; 1,10 est prudent en 3D sans volets |
+| CD0 | 0,035 | Vérifié par [`trainee_parasite.py`](scripts/trainee_parasite.py) : somme analytique = 0,0326 |
+| Facteur d'Oswald e | 0,80 | Raymer : 0,83 (aile + empennage V donne e = 1,02 en inviscide VLM2) |
 | Rendement de propulsion | 0,456 | Hélice 0,60 × moteur 0,80 × contrôleur moteur 0,95 |
+| Puissance avionique moyenne | 10,0 W | Cohérent avec le bilan électrique de [`Architecture_Avionique.md`](../05_Avionique/Architecture_Avionique.md) (~9,8 W) |
 
-## 2. Géométrie de l'aile
+## 2. Géométrie de l'aile (SD7037, vrillage −1,5° au saumon)
 
-Aile trapézoïdale : corde de 200 mm à l'emplanture (contrainte du plateau d'impression de 220 mm, exigence EX-06) et de 130 mm au saumon.
+Aile trapézoïdale : corde de 200 mm à l'emplanture (contrainte du plateau d'impression de 220 mm, exigence EX-06) et de 130 mm au saumon, recul de 17,5 mm au saumon pour garder l'axe du longeron à 25 % de corde strictement rectiligne.
 
 | Grandeur | Formule | Valeur |
 |---|---|---|
@@ -26,67 +28,66 @@ Aile trapézoïdale : corde de 200 mm à l'emplanture (contrainte du plateau d'i
 | Allongement | $AR = b^2/S$ | 7,27 |
 | Effilement | $\lambda = c_t/c_r$ | 0,65 |
 | Corde moyenne aéro (CMA) | $\bar c = \tfrac{2}{3} c_r \tfrac{1+\lambda+\lambda^2}{1+\lambda}$ | 167,5 mm (à 279 mm de l'axe) |
-| Charge alaire | $m/S$ | 55,6 g/dm² |
+| Charge alaire (à 1,10 kg) | $m/S$ | 55,6 g/dm² |
 
-## 3. Performances
+## 3. Performances (à M = 1,10 kg, avionique 10 W)
 
 | Grandeur | Valeur | Exigence |
 |---|---|---|
-| Vitesse de décrochage $V_s=\sqrt{2W/(\rho S C_{L,max})}$ | **9,0 m/s** (32 km/h) | EX-08 ≤ 10 m/s ✅ |
+| Vitesse de décrochage $V_s=\sqrt{2W/(\rho S C_{L,max})}$ | **8,99 m/s** (32 km/h) | EX-08 ≤ 10 m/s ✅ |
 | Finesse max $\tfrac{1}{2\sqrt{C_{D0}k}}$ | **11,4** à 10,5 m/s (CL = 0,80) | — |
-| Croisière à 12 m/s | CL = 0,62 ; CD = 0,056 ; puissance aéro de 11,7 W | EX-09 ✅ |
-| Autonomie à 12 m/s (Li-ion 33 Wh, 80 % utilisable, avionique 5 W) | **≈ 52 min** | EX-05 ≥ 30 min ✅ |
+| Croisière à 12 m/s | CL = 0,62 ; CD = 0,056 ; puissance aéro 11,7 W (élec. totale ≈ 35,7 W) | EX-09 ✅ |
+| Autonomie théorique max (V ≥ 1,3 Vs) avec pack 3S 3000 mAh (33,3 Wh) | **≈ 46 min** à 11,7 m/s | EX-05 ≥ 30 min ✅ |
+| Autonomie théorique à 12 m/s avec pack 3S 4200 mAh (46,6 Wh) | **≈ 62 min** | EX-05 ✅ |
 | Poussée statique minimale | 660 g | EX-10 |
 
-> [!WARNING]
-> L'autonomie est **optimiste** : CD0 et les rendements sont estimés. Un écart de +30 % sur CD0 fait perdre environ 8 min. C'est justement ce que les essais en vol (phase 6) devront mesurer, et ce sera l'un des points forts du rapport : comparer la théorie à la mesure.
+![Performances et autonomie](resultats/performances.png)
 
-## 4. Nombres de Reynolds
+## 4. Décomposition analytique de la traînée parasite (V = 12 m/s)
+
+Calculée dans [`trainee_parasite.py`](scripts/trainee_parasite.py) à partir des polaires XFLR5 2D et de la méthode de Raymer :
+
+| Poste | Contribution CD0 | Part |
+|---|---|---|
+| Aile (SD7037 + majoration +20 % stries/joints 3D) | 0,0156 | 47,9 % |
+| Fuselage pod (frottement turbulent + forme + caméra FPV) | 0,0074 | 22,8 % |
+| Interférences, guignols, antennes, moteur/hélice repliée | 0,0055 | 16,9 % |
+| Empennage en V (NACA 0009, $S_V = 423\text{ cm}^2$) | 0,0031 | 9,4 % |
+| Poutre arrière | 0,0010 | 3,0 % |
+| **Total CD0 estimé** | **0,0326** | **100 %** |
+
+→ La valeur `CD0 = 0,035` retenue dans `parametres.py` inclut une petite marge conservatrice (+7 %).
+
+## 5. Nombres de Reynolds
 
 | Endroit | à Vs (9 m/s) | à 12 m/s | à 20 m/s |
 |---|---|---|---|
-| CMA (167 mm) | 103 000 | 138 000 | 229 000 |
+| CMA (167,5 mm) | 103 000 | 138 000 | 229 000 |
 | Saumon (130 mm) | 80 000 | 107 000 | 178 000 |
 
-→ Le choix du profil doit se faire entre **Re = 80 000 et 230 000**. À ces nombres de Reynolds, des bulbes de décollement laminaire apparaissent, d'où l'intérêt de profils conçus pour ce régime (SD7037, E387…).
+## 6. Bilan de masse prévisionnel actualisé (sans tubes carbone d'aile)
 
-## 5. Bilan de masse prévisionnel
+| Sous-ensemble | Config. Réf. (3S 3000 mAh) | Config. P42A (3S 4200 mAh) |
+|---|---|---|
+| Aile LW-PLA (230 g) + clés d'ailes imprimées PLA+ (119 g) | 349 g | 349 g |
+| Fuselage pod + poutre arrière (PLA/LW-PLA) | 225 g | 225 g |
+| Empennage en V (LW-PLA + guignols) | 50 g | 50 g |
+| Moteur + ESC 40 A + hélice repliable | 105 g | 105 g |
+| Servos (2× EMAX ES3352 + 2× 9 g) | 45 g | 45 g |
+| Contrôleur de vol Matek F405 + GPS M10Q + RP1 | 36 g | 36 g |
+| Caméra + émetteur vidéo FPV (analogique / Walksnail) | 30 g | 30 g |
+| Câblage, visserie, colle, divers | 60 g | 60 g |
+| Batterie | 160 g (3S 3000) | 215 g (3S 4200 P42A) |
+| **Total estimé** | **1 060 g** ✅ (marge 40 g) | **1 115 g** *(+15 g sur EX-03)* |
 
-| Sous-ensemble | Masse (g) |
-|---|---|
-| Aile (LW-PLA + longeron carbone) | 320 |
-| Pod + poutre carbone | 200 |
-| Empennage en V | 50 |
-| Moteur + contrôleur moteur + hélice | 100 |
-| Servos (4) | 40 |
-| Batterie Li-ion 3S 3000 mAh | 160 |
-| Contrôleur de vol + GPS + récepteur | 50 |
-| Caméra et émetteur vidéo FPV | 35 |
-| Câblage, visserie, divers | 60 |
-| **Total estimé** | **1 015** |
-| **Marge jusqu'à 1 100 g** | **85 (≈ 8 %)** |
+> [!NOTE]
+> Si l'on choisit la batterie **3S1P 4200 mAh** (1 115 g) ou **4S1P 4200 mAh** (1 205 g avec moteur 2814), il faudra relever EX-03 à **1 200 g** ou **1 250 g** lors de la revue CDR. La vitesse de décrochage reste ≤ 9,4 m/s (EX-08 respectée jusqu'à 1 360 g).
 
-## 6. Empennage en V (coefficients de volume + méthode de Purser et Campbell)
+## 7. Empennage en V (Purser & Campbell) et Structure (tubes imprimés 3D)
 
-Bras de levier de 0,55 m, coefficient de volume de profondeur de 0,45, coefficient de volume de dérive de 0,035 :
-
-| Grandeur | Valeur |
-|---|---|
-| Surface de profondeur équivalente | 271 cm² |
-| Surface de dérive équivalente | 151 cm² |
-| **Surface totale du V** | **423 cm²** (2 × 211 cm²), soit 21 % de l'aile |
-| **Angle des panneaux Γ** | **36,7°** par rapport à l'horizontale (≈ 107° entre les deux panneaux) |
-
-## 7. Longeron
-
-Charge extrême 6 g, portance elliptique, tube carbone de Ø8/6 mm :
-moment à l'emplanture de 8,2 N·m → contrainte de **240 MPa** pour 600 MPa admissibles → marge de **+150 %** ✅.
-L'essai de chargement de l'aile à 6 g (phase 5) confirmera ce résultat.
-
-## 8. Suite (phase 2, XFLR5)
-
-1. Polaires 2D des profils candidats entre Re = 80 000 et 230 000 → choix du profil.
-2. Aile 3D (VLM) : répartition de la portance, vrillage pour un décrochage qui commence à l'emplanture et non au saumon.
-3. Avion complet : point neutre, centrage pour 10–12 % de marge statique, angle de calage de l'empennage.
-4. Stabilité dynamique : oscillation d'incidence, phugoïde, roulis hollandais, mode spiral.
-5. Mise à jour de `parametres.py` avec les valeurs XFLR5 (CL max, CD0, e).
+- **Empennage en V (bras de levier 0,55 m) :** $S_h = 271\text{ cm}^2$, $S_v = 151\text{ cm}^2$, **$S_V = 423\text{ cm}^2$** (2 × 211 cm²), dièdre **$\Gamma = 36,7^\circ$** (107° d'ouverture).
+- **Clés d'ailes imprimées en 3D (sans carbone) :** tubes en **PLA+ imprimés à plat** (couches alignées dans l'envergure), étagés sur les 3 tronçons :
+  - Emplanture ($y = 0$) : $\varnothing 14/6\text{ mm}$ → $M = 8,24\text{ N}\cdot\text{m}$ → $\sigma = 31,7\text{ MPa}$ pour 45 MPa admissibles (**marge +42 %**).
+  - Jonction $y = 200\text{ mm}$ : $\varnothing 12/5\text{ mm}$ → $\sigma = 19,0\text{ MPa}$ (**marge +137 %**).
+  - Jonction $y = 400\text{ mm}$ : $\varnothing 8\text{ mm}$ plein → $\sigma = 11,5\text{ MPa}$ (**marge +292 %**).
+  - Détails complets (déformée, méplat anti-rotation, renfort de peau) : [`Note_Structure_Impression3D.md`](../04_Structure/Note_Structure_Impression3D.md).

@@ -2,25 +2,26 @@
   "projet": {
     "nom": "ORION-120",
     "auteur": "Edgar Ferat",
-    "date_etat": "2026-11-09",
-    "statut": "Phase 2 (Aero validee) -> Phase 3 (CAO SolidWorks)",
+    "date_etat": "2026-11-20",
+    "statut": "Phases 0-2 validees (PDR), Phase 3 CAO SolidWorks en cours, dossiers 04/05/06/07 prepares",
     "depot_git": "https://github.com/edgarferat-ux/ORION-120.git",
     "branche": "main",
     "architecture_mission": {
-      "type": "Monoplan voilure fixe, aile haute, fuselage pod + poutre carbone",
+      "type": "Monoplan voilure fixe, aile haute, fuselage pod + poutre arriere",
       "envergure_m": 1.20,
       "empennage": "En V papillon (ruddervators)",
-      "propulsion": "Moteur electrique brushless propulsif arriere",
-      "mission": "Observation FPV longue portee et endurance >= 30 min",
-      "materiau_structure": "LW-PLA expanse (FDM) + tube carbone pultrude",
-      "avionique": "Controleur de vol sous INAV avec GPS (RTH failsafe)"
+      "propulsion": "Moteur electrique brushless propulsif arriere (2212 ou 2814 900KV si >= 4S)",
+      "mission": "Observation FPV et endurance >= 30 min",
+      "materiau_structure": "LW-PLA expanse (voilure/empennage) + cles/tubes d'ailes imprimes 3D en PLA+ a plat (sans carbone)",
+      "avionique": "Matek F405-WING-V2 sous INAV + GPS/boussole M10Q-5883 + ELRS RP1"
     }
   },
   "exigences_cahier_des_charges": {
     "EX_01_envergure_m": 1.20,
     "EX_02_configuration": "Monoplan, empennage V, helice propulsive",
     "EX_03_mtow_kg": 1.10,
-    "EX_04_marge_masse_reserve_g": 85,
+    "EX_03_tolerance_4200mAh_kg": 1.20,
+    "EX_04_fabrication": ">= 90% masse structure imprimee 3D, cles d'ailes imprimees 3D sans carbone",
     "EX_05_autonomie_cible_min": 30,
     "EX_06_dimension_max_pieces_impression_mm": [220, 220, 250],
     "EX_08_vitesse_decrochage_max_ms": 10.0,
@@ -40,17 +41,17 @@
     "allongement_AR": 7.27,
     "corde_moyenne_aerodynamique_cma_m": 0.1675,
     "position_y_cma_m": 0.279,
-    "charge_alaire_g_dm2": 55.6,
+    "charge_alaire_1100g_g_dm2": 55.6,
     "profil_aile": "SD7037-092-88",
-    "epaisseur_relative_profil_pct": 9.2,
+    "epaisseur_max_profil_pct": 9.20,
     "vrillage_negatif_saumon_deg": -1.5,
     "fleche_bord_attaque_saumon_recul_m": 0.0175,
-    "position_axe_longeron_x_m": 0.050,
+    "position_axe_cles_x_m": 0.052,
     "decoupage_impression_3d": {
       "nombre_troncons_par_demi_aile": 3,
       "longueur_unitaire_troncon_mm": 200,
       "troncon_1": "0 a 200 mm (emplanture, ancrage fuselage)",
-      "troncon_2": "200 a 400 mm (logement servo aileron 9g)",
+      "troncon_2": "200 a 400 mm (logement servo aileron, aileron 210->460 mm)",
       "troncon_3": "400 a 600 mm (saumon avec vrillage integre)"
     }
   },
@@ -58,6 +59,7 @@
     "profil": "NACA 0009",
     "dihedre_gamma_deg": 37.0,
     "angle_ouverture_total_deg": 106.0,
+    "calage_recommande_deg": -2.2,
     "bras_de_levier_lt_m": 0.550,
     "corde_emplanture_m": 0.130,
     "corde_saumon_m": 0.080,
@@ -66,74 +68,65 @@
     "surface_horizontale_equivalente_Sh_m2": 0.0271,
     "surface_verticale_equivalente_Sv_m2": 0.0151,
     "ratio_surface_empennage_sur_aile_pct": 21.3,
-    "gouvernes": "Ruddervators sur 30% de la corde arriere"
+    "gouvernes": "Ruddervators sur 30% de la corde arriere (servos EMAX ES3352)"
   },
   "resultats_aerodynamiques": {
-    "outil_calcul": "XFLR5 v6.62",
-    "methodes": "XFoil (2D) et VLM2 (3D panneau tourbillonnaire)",
+    "outil_calcul": "XFLR5 v6.62 + Python (trainee_parasite.py / dimensionnement.py)",
     "comparaison_profils_2d_Re140k": {
-      "profils_testes": ["Clark Y", "SD7037", "E387", "MH 32", "S7012"],
+      "profils_testes": ["Clark Y", "SD7037", "E387", "MH 32"],
       "gagnant": "SD7037",
-      "justification": "Finesse 2D max ~55 a Cl=0.6, meilleur facteur d'endurance Cl^1.5/Cd, decrochage doux, epaisseur 9.2% suffisante pour tube carbone 8mm"
+      "sd7037_clmax": 1.260,
+      "sd7037_finesse_2d_max": 64.5,
+      "sd7037_finesse_2d_croisiere_cl064": 55.4,
+      "justification": "Meilleure finesse en croisiere (evite le bulbe laminaire du E387), decrochage doux jusqu'a 12 deg, epaisseur 18.4 mm a l'emplanture"
     },
-    "simulation_3d_avion_complet_v12ms": {
+    "simulation_3d_vlm2_et_equilibre": {
       "vitesse_infinie_ms": 12.0,
-      "angle_attaque_croisiere_alpha_deg": 3.5,
-      "portance_globale_CL": 0.507876,
-      "trainee_induite_CDi": 0.010967,
-      "moment_tangage_Cm": -0.0840619,
-      "derivee_tangage_dCm_dalpha": "Strictement negative (< 0), auto-stabilisant",
-      "centre_de_poussee_Xcp_m": 0.092479,
-      "centre_de_gravite_Xcg_m": 0.065000,
-      "marge_statique_calculee_pct_cma": 14.1,
+      "cl_croisiere_1100g": 0.618,
+      "alpha_croisiere_deg": 4.74,
+      "point_neutre_Xnp_mm": 100.3,
+      "derivee_dCm_dCL": -0.2110,
+      "centrage_test_xflr5_mm": 65.0,
+      "marge_statique_a_65mm_pct": 21.1,
+      "centrage_recommande_Xcg_mm": 80.0,
+      "marge_statique_recommandee_pct": 12.0,
+      "oswald_vlm2_inviscide": 1.022,
+      "oswald_avion_retenu": 0.80,
+      "cd0_analytique_calcule": 0.0326,
+      "cd0_parametres_retenu": 0.035,
       "vitesse_decrochage_Vs_ms": 8.99,
-      "finesse_max_estimee": 11.4
+      "finesse_max_estimee": 11.4,
+      "puissance_avionique_W": 10.0,
+      "autonomie_theorique_3S3000_min": 46,
+      "autonomie_theorique_3S4200_min": 62
     }
   },
   "calculs_structure_rdm": {
-    "materiau_longeron": "Tube carbone pultrude",
-    "diametre_exterieur_mm": 8.0,
-    "diametre_interieur_mm": 6.0,
-    "moment_quadratique_Iz_mm4": 137.44,
-    "facteur_charge_extreme_n": 6.0,
-    "moment_flechissant_emplanture_N_m": 8.24,
-    "contrainte_normale_max_MPa": 239.9,
-    "contrainte_admissible_carbone_MPa": 600.0,
-    "marge_securite_structure_pct": 150.1,
-    "statut_validation": "Valide sans risque de rupture"
+    "architecture": "Tubes/cles d'ailes etagees en PLA+ imprimees a plat avec meplat anti-rotation",
+    "contrainte_admissible_pla_plat_MPa": 45.0,
+    "module_young_pla_MPa": 3500.0,
+    "facteur_charge_extreme_g": 6.0,
+    "emplanture_y0": {"tube": "D14/d6 mm", "M_Nm": 8.24, "sigma_MPa": 31.7, "marge_pct": 42},
+    "jonction_y200": {"tube": "D12/d5 mm", "M_Nm": 3.13, "sigma_MPa": 19.0, "marge_pct": 137},
+    "jonction_y400": {"tube": "D8 mm plein", "M_Nm": 0.58, "sigma_MPa": 11.5, "marge_pct": 292},
+    "fleche_saumon_1g_mm": 18.4,
+    "fleche_saumon_6g_tubes_seuls_mm": 110.2,
+    "masse_totale_cles_ailes_g": 119.4
   },
   "cao_solidworks": {
     "logiciel": "Dassault Systemes SolidWorks",
-    "repertoires_fichiers": {
-      "courbes_xyz_pretes_a_importer": "03_CAO/courbes_profils/",
-      "sd7037_emplanture": "03_CAO/courbes_profils/SD7037_chord200mm_emplanture.txt",
-      "sd7037_saumon": "03_CAO/courbes_profils/SD7037_chord130mm_saumon.txt",
-      "naca0009_base_v": "03_CAO/courbes_profils/NACA0009_chord130mm_baseV.txt",
-      "naca0009_saumon_v": "03_CAO/courbes_profils/NACA0009_chord80mm_saumonV.txt"
-    },
+    "courbes_xyz_pretes": "03_CAO/courbes_profils/",
+    "checklist_cotes": "03_CAO/Checklist_Modelisation_SolidWorks.md",
     "regles_cao_figees": {
-      "axe_perçage_longeron_x_mm": 50.0,
-      "diametre_perçage_longeron_cao_mm": 8.2,
-      "epaisseur_paroi_fourreau_mm": 0.8,
-      "epaisseur_coque_fuselage_pod_mm": 1.6,
-      "entraxe_fixation_moteur_mm": [16.0, 19.0],
-      "diametre_passage_poutre_queue_mm": 10.2
+      "axe_cles_principales_x_mm": 52.0,
+      "axe_pions_anti_rotation_x_mm": 115.0,
+      "logement_emplanture_mm": 14.3,
+      "logement_y200_mm": 12.3,
+      "logement_y400_mm": 8.3,
+      "epaisseur_fourreau_interne_mm": 1.2,
+      "centrage_cible_Xcg_mm": 80.0,
+      "calage_empennage_V_deg": -2.2,
+      "degagement_helice_9po_rayon_mm": 115.0
     }
-  },
-  "fichiers_sources_du_projet": {
-    "cahier_des_charges": "00_Gestion_Projet/Cahier_des_charges.md",
-    "amdec_risques": "00_Gestion_Projet/AMDEC.md",
-    "budget": "00_Gestion_Projet/Budget.md",
-    "planning": "00_Gestion_Projet/Planning.md",
-    "journal_de_bord": "00_Gestion_Projet/Journal_de_bord.md",
-    "matrices_decision": "01_Etude_Preliminaire/Matrice_decision.md",
-    "parametres_python": "02_Aerodynamique/scripts/parametres.py",
-    "scripts_dimensionnement": "02_Aerodynamique/scripts/dimensionnement.py",
-    "note_dimensionnement": "02_Aerodynamique/Note_dimensionnement.md",
-    "synthese_xflr5": "02_Aerodynamique/Synthese_Aero_XFLR5.md",
-    "projet_xflr5": "02_Aerodynamique/xflr5/ORION120_aero.xfl",
-    "export_nominal_xflr5": "02_Aerodynamique/xflr5/OpPoint_3.5deg.txt",
-    "guide_solidworks": "03_CAO/Guide_SolidWorks.md",
-    "tutoriel_solidworks": "03_CAO/Tutoriel_Debutants_SolidWorks.md"
   }
 }

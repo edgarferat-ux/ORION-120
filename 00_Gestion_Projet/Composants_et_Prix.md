@@ -9,15 +9,15 @@
 
 ## 1. Effet d'une batterie plus grosse sur ORION-120
 
-Calcul : [`scenarios_batterie.py`](../02_Aerodynamique/scripts/scenarios_batterie.py), à partir du bilan de masse de la note de dimensionnement (855 g hors batterie). Même hypothèse de traînée (CD0 = 0,035) et de rendement (0,456) qu'avant.
+Calcul : [`scenarios_batterie.py`](../02_Aerodynamique/scripts/scenarios_batterie.py), à partir du bilan de masse actualisé (900 g hors batterie, avec clés d'ailes imprimées 3D sans carbone et avionique 10 W, CD0 = 0,035, rendement propulsion = 0,456).
 
-| Batterie (Li-ion Molicel P42A) | Énergie | Masse avion | Décrochage | Autonomie théorique | Longeron (marge) | Verdict |
+| Batterie (Li-ion Molicel P42A) | Énergie | Masse avion | Décrochage | Autonomie théorique | Tube PLA+ Ø14/6 (marge) | Verdict |
 |---|---|---|---|---|---|---|
-| Référence 3S1P 3000 mAh | 33 Wh | 1 015 g | 8,6 m/s | ≈ 55 min | +171 % | OK |
-| 3S1P 4200 mAh | 47 Wh | 1 070 g | 8,9 m/s | ≈ 74 min | +157 % | **OK**, rien à changer |
-| 4S1P 4200 mAh | 62 Wh | 1 160 g | 9,2 m/s | ≈ 94 min | +137 % | Dépasse 1 100 g (EX-03) |
-| 3S2P 8400 mAh | 93 Wh | 1 305 g | 9,8 m/s | ≈ 121 min | +111 % | Dépasse 1 100 g, décrochage limite |
-| 4S2P 8400 mAh | 124 Wh | 1 440 g | 10,3 m/s | ≈ 142 min | +91 % | Hors EX-03 **et** EX-08 |
+| Référence 3S1P 3000 mAh | 33 Wh | 1 060 g | 8,8 m/s | ≈ 48 min | +47 % | OK (marge 40 g sous 1 100 g) |
+| 3S1P 4200 mAh | 47 Wh | 1 115 g | 9,1 m/s | ≈ 63 min | +40 % | Dépasse 1 100 g de 15 g (tolérance CDR) |
+| 4S1P 4200 mAh | 62 Wh | 1 205 g | 9,4 m/s | ≈ 78 min | +30 % | Nécessite tolérance EX-03 ≤ 1 250 g |
+| 3S2P 8400 mAh | 93 Wh | 1 350 g | 10,0 m/s | ≈ 103 min | +16 % | Limite décrochage 10 m/s |
+| 4S2P 8400 mAh | 124 Wh | 1 485 g | 10,4 m/s | ≈ 122 min | +5 % | Hors EX-03 **et** EX-08 |
 
 Les scénarios 4S et 3S2P incluent +20 g pour un moteur 2814 et un contrôleur 40 A.
 
@@ -105,7 +105,7 @@ Hypothèse : moteur 2814, contrôleur 40 A, hélice, 2 à 4 servos EMAX, Matek F
 | Batterie 3S1P 4200 mAh | 35 \$ | 50 \$ |
 | **Total électronique** | **≈ 250 \$** | **≈ 500 \$** |
 
-À ajouter : structure (LW-PLA, tubes carbone, visserie, voir [Budget.md](Budget.md)), émetteur radio compatible ExpressLRS, chargeur, lunettes ou écran FPV. Le budget de 500 € du cahier des charges (hors imprimante et radio) est tenable avec l'option analogique, serré avec le Walksnail.
+À ajouter : structure (LW-PLA, PLA+ pour clés d'ailes, visserie, voir [Budget.md](Budget.md)), émetteur radio compatible ExpressLRS, chargeur, lunettes ou écran FPV. Le budget de 500 € du cahier des charges (hors imprimante et radio) est tenable avec l'option analogique, serré avec le Walksnail.
 
 ## 4. Actions proposées
 

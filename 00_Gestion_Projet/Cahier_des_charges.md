@@ -3,6 +3,7 @@
 | Version | Date | Auteur | Modification |
 |---|---|---|---|
 | 0.1 | 07/11/2026 | E. Ferat | Création |
+| 0.2 | 20/11/2026 | E. Ferat | Ajout option batterie 4200 mAh (EX-03) et structure d'aile 100 % imprimée 3D (EX-04) |
 
 ## 1. Contexte et mission
 
@@ -18,8 +19,8 @@ Chaque exigence est **chiffrée** et **vérifiable**. La dernière colonne indiq
 |---|---|---|---|---|
 | EX-01 | Envergure | 1,20 m ± 10 mm | Obligatoire | I |
 | EX-02 | Configuration | Monoplan, empennage en V, hélice propulsive | Obligatoire | I |
-| EX-03 | Masse max au décollage | ≤ 1 100 g | Obligatoire | I (pesée) |
-| EX-04 | Fabrication | ≥ 80 % de la masse de structure imprimée en 3D (FDM) | Obligatoire | I |
+| EX-03 | Masse max au décollage | ≤ 1 100 g *(tolérance ≤ 1 200 g si pack 4S 4200 mAh retenu en CDR)* | Obligatoire | I (pesée) |
+| EX-04 | Fabrication | ≥ 90 % de la masse de structure imprimée en 3D (FDM), clés d'ailes imprimées 3D sans carbone | Obligatoire | I |
 | EX-06 | Taille des pièces | Chaque pièce imprimable sur un plateau de 220 × 220 × 250 mm | Obligatoire | I |
 | EX-07 | Transport | Démontable (ailes et empennage), plus grande pièce ≤ 650 mm | Souhaité | I |
 

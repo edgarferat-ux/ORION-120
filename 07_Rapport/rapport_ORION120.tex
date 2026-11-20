@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\geometry{margin=2.2cm}
+\graphicspath{{../02_Aerodynamique/resultats/}{../04_Structure/}}
+
+\title{\textbf{ORION-120 : Conception, Étude Aérodynamique et Fabrication d'un Drone Monoplan Imprimé en 3D}}
+\author{Edgar Ferat}
+\date{2026 -- 2027}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter*{Résumé}
+Le projet \textbf{ORION-120} consiste à concevoir, dimensionner, fabriquer par impression 3D (FDM) et tester en vol un drone d'observation FPV monoplan de $1{,}20\text{ m}$ d'envergure, selon une démarche d'ingénierie en cycle en V. L'architecture retenue associe une aile haute effilée (profil \textit{SD7037}, vrillage $-1{,}5^\circ$), un empennage en V (\textit{NACA 0009}, dièdre $37^\circ$), une hélice propulsive arrière et un contrôleur de vol sous \textit{INAV}.
+
+\chapter{Cahier des Charges et Étude Préliminaire}
+Les 18 exigences chiffrées sont suivies dans \texttt{00\_Gestion\_Projet/Cahier\_des\_charges.md} : envergure $1{,}20\text{ m}$ (EX-01), masse visée $\le 1\,100\text{ g}$ (EX-03, tolérance $1\,200\text{ g}$ avec batterie $4\,200\text{ mAh}$), autonomie $\ge 30\text{ min}$ (EX-05), décrochage $\le 10\text{ m/s}$ (EX-08), marge statique $8\text{--}15\%$ (EX-11) et tenue structurale à $6\,g$ extrême (EX-12).
+
+\chapter{Dimensionnement et Étude Aérodynamique}
+\section{Dimensionnement préliminaire (Python)}
+Pour une aile trapézoïdale ($c_r = 200\text{ mm}$, $c_t = 130\text{ mm}$, $S = 0{,}198\text{ m}^2$, $AR = 7{,}27$, CMA $\bar{c} = 167{,}5\text{ mm}$) et $M = 1{,}10\text{ kg}$ :
+\begin{itemize}
+  \item Vitesse de décrochage : $V_s = 8{,}99\text{ m/s}$ ($C_{L,\max} = 1{,}10$).
+  \item Traînée parasite analytique (\texttt{trainee\_parasite.py}) : $C_{D0} = 0{,}0326$ (hypothèse de calcul $0{,}035$).
+  \item Finesse maximale estimée : $11{,}4$ à $10{,}5\text{ m/s}$ ; autonomie théorique estimée (avionique $10\text{ W}$) : $46\text{ min}$ (pack $33{,}3\text{ Wh}$) à $62\text{ min}$ (pack $46{,}6\text{ Wh}$).
+\end{itemize}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{performances.png}
+  \caption{Courbes de puissance et d'autonomie estimées.}
+\end{figure}
+
+\section{Choix du profil et analyse 3D sous XFLR5}
+À $Re = 140\,000$ ($N_{\text{crit}} = 9$), le profil \textbf{SD7037} surpasse l'E387 (freiné par un bulbe laminaire à $C_l \approx 0{,}62$), le Clark Y et le MH 32 : finesse 2D max $64{,}5$, finesse en croisière ($C_l = 0{,}64$) de $55{,}4$, et décrochage doux ($C_{L,\max} = 1{,}260$).
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.92\textwidth]{comparaison_profils_2d_Re140k.png}
+  \caption{Comparaison des polaires 2D sous XFLR5 ($Re = 140\,000$).}
+\end{figure}
+
+En 3D (VLM2 à $12\text{ m/s}$), l'avion atteint $C_L = 0{,}618$ à $\alpha = 4{,}74^\circ$. L'extraction du gradient $dC_m/dC_L = -0{,}2110$ fixe le point neutre à $X_{NP} = 100{,}3\text{ mm}$, conduisant au centrage recommandé **$X_{CG} = 80\text{ mm}$** (marge statique de $12{,}0\,\%$) et à un calage d'empennage de $-2{,}2^\circ$.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{analyse_3d_stabilite_trim.png}
+  \caption{Portance 3D, stabilité longitudinale et répartition en envergure (XFLR5 VLM2).}
+\end{figure}
+
+\chapter{Structure, RDM et CAO SolidWorks}
+La voilure est imprimée en LW-PLA en 3 tronçons de $200\text{ mm}$ par demi-aile (plateau $220\text{ mm}$) assemblés par des \textbf{tubes imprimés 3D en PLA+ à plat} ($\varnothing 14/6 \to \varnothing 12/5 \to \varnothing 8\text{ mm}$) sans carbone : à $6\,g$ ($M_0 = 8{,}24\text{ N}\cdot\text{m}$), la contrainte maximale vaut $31{,}7\text{ MPa}$ ($\sigma_{\text{adm}} = 45\text{ MPa}$, marge $+42\%$).
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.90\textwidth]{diagramme_longeron_rdm.png}
+  \caption{Diagrammes RDM (effort tranchant, moment, contrainte et flèche) à $6\,g$.}
+\end{figure}
+
+\chapter{Propulsion et Avionique}
+Contrôleur \textit{Matek F405-WING-V2} sous \textit{INAV}, GPS+boussole \textit{M10Q-5883}, liaison \textit{ExpressLRS} (\textit{RadioMaster RP1}), servos digitaux \textit{EMAX ES3352} sur l'empennage en V, alimentation Li-ion Molicel P42A. \textit{(À compléter après câblage et essais au banc.)}
+
+\chapter{Essais au Sol, Essais en Vol et Validation}
+\textit{(À compléter avec les mesures des éprouvettes, de l'essai statique à $6\,g$, du banc moteur et des journaux Blackbox INAV comparés au modèle théorique.)}
+
+\chapter{Gestion de Projet et Conclusion}
+\textit{(À compléter : bilan planning prévu/réel, budget final, retour d'expérience et perspectives V2.)}
+
+\end{document}

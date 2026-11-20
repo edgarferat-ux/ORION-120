@@ -2,7 +2,7 @@
 
 > Projet personnel d'ingénierie : conception, dimensionnement aérodynamique, fabrication et essais en vol d'un drone FPV d'endurance de 1,2 m d'envergure.
 
-**Auteur :** Edgar Ferat · **Début :** novembre 2026 · **Statut :** Phase 2 terminée (Aérodynamique XFLR5 validée) / Phase 3 (CAO SolidWorks) & Dimensionnement propulsion/batterie
+**Auteur :** Edgar Ferat · **Début :** novembre 2026 · **Statut :** Phases 0–2 validées (PDR) · Phase 3 (CAO SolidWorks) en cours · [`Plan d'action`](00_Gestion_Projet/Plan_Action_Projet.md)
 
 ---
 
@@ -14,55 +14,41 @@ Concevoir **de A à Z** un avion monoplan imprimé en 3D, capable de voler **au 
 
 | Élément | Choix | Justification |
 |---|---|---|
-| Configuration | Monoplan aile haute, cabine + poutre carbone | Stabilité, champ de vision de la caméra |
-| Empennage | En V | 2 gouvernes au lieu de 3, moins de masse et de traînée |
+| Configuration | Monoplan aile haute, cabine + poutre | Stabilité, champ de vision dégagé pour la caméra |
+| Empennage | En V (NACA 0009, dièdre 37°, calage −2,2°) | 2 gouvernes au lieu de 3, moins de masse et de traînée |
 | Propulsion | Électrique, hélice propulsive (à l'arrière) | Champ de vision de la caméra dégagé |
-| Structure | LW-PLA (PLA allégé) + longeron en tube carbone | Léger, réparable, imprimable sur un plateau de 220 mm |
-| Avionique | Contrôleur de vol sous INAV + GPS | Vol stabilisé, retour au départ automatique en cas de perte de liaison |
+| Structure | LW-PLA + **clés d'ailes imprimées 3D en PLA+** (sans carbone) | Imprimable sur plateau 220 mm, réparable, validée en flexion à 6 g |
+| Avionique | Matek F405-WING-V2 (INAV) + GPS/boussole M10Q-5883 + ELRS | Vol stabilisé, lancement sécurisé, retour au départ par GPS |
 
-Détails : [Matrice de décision](01_Etude_Preliminaire/Matrice_decision.md)
+Détails : [Matrices de décision](01_Etude_Preliminaire/Matrice_decision.md) · [Composants et prix](00_Gestion_Projet/Composants_et_Prix.md)
 
-## Premiers résultats (dimensionnement préliminaire)
+## Résultats clés (Python + XFLR5 v6.62)
 
 | Grandeur | Valeur |
 |---|---|
-| Envergure / surface alaire | 1,20 m / 19,8 dm² |
-| Allongement | 7,3 |
-| Masse max visée | 1,10 kg |
-| Charge alaire | 55,6 g/dm² |
-| Vitesse de décrochage | 9,0 m/s (32 km/h) |
-| Finesse max estimée | 11,4 |
-| Autonomie estimée | ≈ 52 min (théorique, à confirmer en vol) |
+| Envergure / surface alaire | 1,20 m / 19,8 dm² (allongement 7,27, CMA 167,5 mm) |
+| Profil retenu (XFLR5 Re = 140k) | **SD7037** ($C_l/C_d = 55,4$ en croisière, max $64,5$, vrillage $-1,5^\circ$) |
+| Vitesse de décrochage (à 1,10 kg) | 9,0 m/s (32 km/h) |
+| Croisière à 12 m/s (1,10 kg) | $C_L = 0,618$ ($\alpha = 4,7^\circ$) · $C_{D0} = 0,033$ (retenu 0,035) · finesse max 11,4 |
+| Stabilité & centrage (VLM2) | Point neutre $X_{NP} = 100,3\text{ mm}$ → centrage **$X_{CG} = 80\text{ mm}$** (marge statique **12,0 %**) |
+| Autonomie théorique (avionique 10 W) | ≈ 46 min (3S 3000 mAh) / ≈ 62 min (3S 4200 mAh P42A, *à confirmer en vol*) |
+| Structure ailes (PLA+ à plat, 6 g) | Tubes étagés $\varnothing 14/6 \to 12/5 \to 8\text{ mm}$, $\sigma_{\max} = 31,7\text{ MPa}$ (**marge +42 %**) |
 
-Détails : [Note de dimensionnement](02_Aerodynamique/Note_dimensionnement.md)
+Détails : [Note de dimensionnement](02_Aerodynamique/Note_dimensionnement.md) · [Synthèse XFLR5](02_Aerodynamique/Synthese_Aero_XFLR5.md) · [Note Structure](04_Structure/Note_Structure_Impression3D.md)
 
 ## Organisation du dépôt
 
 ```
 ORION-120/
-├── 00_Gestion_Projet/      Cahier des charges, planning, budget, AMDEC, journal de bord
-├── 01_Etude_Preliminaire/  Comparaison avec l'existant, matrices de décision
-├── 02_Aerodynamique/       Scripts Python, études XFLR5, profils, résultats
-├── 03_CAO/                 Modèles 3D (Fusion 360 ou Onshape), plans
-├── 04_Structure/           Calculs et essais de structure, réglages d'impression
-├── 05_Avionique/           Schéma de câblage, configuration INAV
-├── 06_Essais/              Protocoles et comptes rendus d'essais au sol et en vol
-├── 07_Rapport/             Rapport technique (PDF)
-└── 08_Communication/       Poster A3, page portfolio, photos et vidéos
-```
-
-## Démarche (cycle en V simplifié)
-
-```mermaid
-flowchart LR
-    A[Cahier des charges] --> B[Étude préliminaire]
-    B --> C[Étude aéro détaillée]
-    C --> D[CAO et structure]
-    D --> E[Fabrication]
-    E --> F[Essais au sol]
-    F --> G[Essais en vol]
-    G -.vérifie.-> A
-    F -.vérifie.-> D
+├── 00_Gestion_Projet/      Cahier des charges, planning, budget, composants, AMDEC, plan d'action
+├── 01_Etude_Preliminaire/  Benchmark existant, matrices de décision
+├── 02_Aerodynamique/       Scripts Python, XFLR5 (2D/3D), profils, figures et synthèses
+├── 03_CAO/                 Courbes XYZ SolidWorks, checklist cotes, tutoriel et modèles 3D
+├── 04_Structure/           Calculs RDM (tubes imprimés 3D), paramètres d'impression, éprouvettes
+├── 05_Avionique/           Schéma de câblage Matek F405-WING, bilan puissance, guide INAV
+├── 06_Essais/              Protocoles sol/vol et analyseur Python de logs Blackbox
+├── 07_Rapport/             Plan et squelette LaTeX du rapport technique
+└── 08_Communication/       Fiche de synthèse ingénierie (CV / portfolio)
 ```
 
 ## Relancer les calculs
@@ -71,11 +57,11 @@ flowchart LR
 pip install -r requirements.txt
 cd 02_Aerodynamique/scripts
 python run_all.py
+python ../../04_Structure/calcul_tube_imprime.py
 ```
 
 Toutes les hypothèses sont centralisées dans [`parametres.py`](02_Aerodynamique/scripts/parametres.py).
 
 ## Outils
 
-Python (NumPy, Matplotlib) · XFLR5 (XFoil, VLM2) · Dassault Systèmes SolidWorks · Logiciel de découpe 3D (Cura, PrusaSlicer ou Bambu Studio) · INAV Configurator · Git / GitHub
-
+Python (NumPy, Matplotlib) · XFLR5 (XFoil, VLM2) · Dassault Systèmes SolidWorks · Slicer 3D · INAV Configurator · LaTeX · Git / GitHub

@@ -2,12 +2,12 @@
 
 Le projet est découpé en phases fermées par des **revues**, comme dans l'industrie aéronautique. On ne passe à la phase suivante que si la revue est validée.
 
-| Revue | Signification | Ce qu'on valide |
-|---|---|---|
-| SRR | Revue des exigences | Le cahier des charges est complet et chiffré |
-| PDR | Revue de conception préliminaire | L'architecture et le dimensionnement sont justifiés |
-| CDR | Revue de conception détaillée | La CAO, l'étude aéro et la structure sont figées |
-| FRR | Revue d'aptitude au vol | Les essais au sol sont réussis et la check-list est prête |
+| Revue | Signification | Statut | Ce qu'on valide |
+|---|---|---|---|
+| SRR | Revue des exigences | ✅ Validée (07/11) | Le cahier des charges est complet et chiffré |
+| PDR | Revue de conception préliminaire | ✅ Validée (09/11, mise à jour 20/11) | L'architecture, l'étude aéro XFLR5 et la RDM sont justifiées |
+| CDR | Revue de conception détaillée | 🔄 En cours (CAO Edgar) | La CAO SolidWorks, le centrage et la liste d'achat sont figés |
+| FRR | Revue d'aptitude au vol | ⏳ À venir | Les essais au sol sont réussis et la check-list est prête |
 
 ```mermaid
 gantt

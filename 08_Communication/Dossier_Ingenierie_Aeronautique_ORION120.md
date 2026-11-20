@@ -6,100 +6,42 @@
 
 ---
 
-## 1. Synthèse "Prête à l'Emploi" pour CV & Lettre de Motivation
+## 1. Synthèse courte (pour CV / candidatures)
 
-### Bloc Projet pour CV (Format court & percutant)
-> **Projet Ingénierie Drone Voilure Fixe 1,2 m (Projet Personnel ORION-120) — Nov. 2026**
-> - **Conception & Dimensionnement :** Rédaction d'un cahier des charges aéronautique (18 exigences chiffrées), analyse de risques AMDEC produit et cycle en V.
-> - **Étude Aérodynamique & Simulation :** Dimensionnement analytique sous Python (charge alaire $55.6\text{ g/dm}^2$, polaire parabolique, vitesse de décrochage $9.0\text{ m/s}$). Analyse 2D/3D sous XFLR5 (méthode VLM2) : sélection du profil d'endurance SD7037 ($C_l/C_d \approx 55$), optimisation du vrillage aéro ($-1.5^\circ$) et dimensionnement d'un empennage en V ($423\text{ cm}^2$, dièdre $37^\circ$, marge statique de $14\,\%$).
-> - **Structure & CAO :** Modélisation 3D sous SolidWorks pour fabrication additive LW-PLA (allègement de 50 %), intégration d'un longeron traversant en fibre de carbone $\varnothing 8\text{ mm}$ validé à un facteur de charge de rupture de $6\,g$ (+150 % de marge).
-> - **Avionique :** Architecture de navigation autonome sous INAV (retour GPS sécurisé, gestion des ruddervators).
-> - **Outils & Méthodes :** Python (NumPy, Matplotlib), XFLR5, SolidWorks, Git/GitHub, AMDEC, Cycle en V.
+> **Projet Ingénierie Drone Voilure Fixe 1,2 m (ORION-120) — 2026–2027**
+> - **Conception & Gestion :** Cahier des charges aéronautique (18 exigences chiffrées), matrices de décision, AMDEC et pilotage par revues (SRR, PDR, CDR).
+> - **Étude Aérodynamique :** Dimensionnement analytique Python (charge alaire $55{,}6\text{ g/dm}^2$, bilan traînée $C_{D0}=0{,}0326$, décrochage $9{,}0\text{ m/s}$). Analyse 2D/3D sous XFLR5 (XFoil/VLM2) : sélection du profil SD7037 ($C_l/C_d = 55{,}4$ en croisière, max $64{,}5$), vrillage $-1{,}5^\circ$, empennage en V ($423\text{ cm}^2$, dièdre $37^\circ$), extraction du point neutre ($X_{NP}=100{,}3\text{ mm}$) et recalibrage du centrage à $X_{CG}=80\text{ mm}$ (marge statique $12{,}0\,\%$).
+> - **Structure RDM & CAO SolidWorks :** Conception 100 % imprimable en 3D (LW-PLA 3 tronçons pour plateau $220\text{ mm}$) avec tubes d'ailes imprimés à plat en PLA+ ($\varnothing 14/6 \to \varnothing 12/5 \to \varnothing 8\text{ mm}$), validés en flexion à $6\,g$ (marge $+42\,\%$ à $+292\,\%$).
+> - **Avionique :** Matek F405-WING-V2 sous INAV, GPS+boussole M10Q-5883 (failsafe RTH), ExpressLRS, servos digitaux EMAX ES3352 et protocole d'essais Blackbox.
 
 ---
 
-## 2. Fiche Projet Détaillée pour Dossier Portfolio & Entretiens d'Admission
+## 2. Fiche Projet Détaillée (Portfolio & Entretiens)
 
-### A. Contexte et Problématique
-Dans le cadre de ma préparation à l'entrée en école d'ingénieurs, j'ai initié et mené de manière autonome la conception intégrale d'un drone monoplan à voilure fixe de $1.20\text{ m}$ d'envergure.  
-L'objectif est de dépasser le simple cadre du modélisme amateur pour **appliquer rigoureusement les méthodes d'ingénierie des bureaux d'études aéronautiques** : justification physique de chaque choix, dimensionnement préliminaire analytique, validation numérique par éléments finis/panneaux tourbillonnaires, conception pour la fabrication additive (DfAM) et gestion des risques.
+### A. Contexte et Démarche
+Projet personnel visant à concevoir, simuler, fabriquer et instrumenter en vol un drone monoplan FPV d'endurance ($\ge 30\text{ min}$) de $1{,}20\text{ m}$ d'envergure en suivant la méthodologie d'un bureau d'études (Cycle en V, source unique de paramètres Python, traçabilité des décisions dans un journal de bord).
 
-### B. Cahier des Charges & Exigences Clés (Extraits vérifiables)
-- **Envergure ($b$) :** $1.20\text{ m}$ (imposée par compromis portance/transportabilité).
-- **Masse maximale au décollage (MTOW) :** $1.10\text{ kg}$ (dont $85\text{ g}$ de marge de masse réservée).
-- **Mission opérationnelle :** Observation FPV et vol stabilisé d'une autonomie $\ge 30\text{ min}$ (croisière nominale à $12\text{ m/s}$).
-- **Sécurité & Facteur de charge :** Résistance à $n_{lim} = 4\,g$ et $n_{ult} = 6\,g$ sans ruine structurelle.
-- **Contrainte de fabrication :** Découpage de l'aile en 3 tronçons pour être imprimable sur plateau standard $220 \times 220 \times 250\text{ mm}$.
+### B. Résultats de l'Étude Aérodynamique (Python + XFLR5 v6.62)
+1. **Géométrie & Performances (1,10 kg, avionique 10 W) :**
+   - Surface alaire $S = 0{,}198\text{ m}^2$, allongement $AR = 7{,}27$, effilement $\lambda = 0{,}65$, CMA $\bar{c} = 167{,}5\text{ mm}$.
+   - Vitesse de décrochage $V_s = 8{,}99\text{ m/s}$, finesse maximale estimée $11{,}4$, autonomie théorique estimée à $46\text{ min}$ (pack 3S 3000 mAh) ou $62\text{ min}$ (pack 3S 4200 mAh Molicel P42A, à vérifier en vol).
+   - Bilan analytique de traînée parasite (`trainee_parasite.py`) : $C_{D0} = 0{,}0326$ (marge conservatrice $0{,}035$ retenue).
+2. **Sélection des profils sous XFLR5 ($Re = 140\,000$, $N_{\text{crit}} = 9$) :**
+   - Comparatif de 4 profils sur les données réelles d'`ORION120_aero.xfl` : **SD7037** ($C_l/C_d = 55{,}4$ en croisière à $C_l=0{,}64$, max $64{,}5$, $C_{L,\max} = 1{,}260$ doux), face au MH 32 ($54{,}4$ / $C_{L,\max}=1{,}144$), Clark Y ($47{,}8$) et E387 ($43{,}0$ en croisière à cause d'un bulbe laminaire). Empennage : **NACA 0009** symétrique.
+3. **Simulation 3D VLM2 & Recalibrage du centrage :**
+   - Croisière à $12\text{ m/s}$ ($1{,}10\text{ kg}$) : $C_{L,\text{crois}} = 0{,}618$ atteint à $\alpha = 4{,}74^\circ$.
+   - Pente longitudinale $dC_m/dC_L = -0{,}2110$ → Point neutre exact **$X_{NP} = 100{,}3\text{ mm}$**.
+   - Correction par rapport au test initial ($65\text{ mm}$ donnait $21{,}1\,\%$, trop piqueur) : centrage fixé à **$X_{CG} = 80\text{ mm}$** donnant une **marge statique de $12{,}0\,\%$** (cœur de la plage EX-11 : $8\text{–}15\,\%$) et calage de l'empennage en V à $-2{,}2^\circ$.
+   - Vrillage de $-1{,}5^\circ$ au saumon validé : la portance locale culmine à $y = \pm 123\text{ mm}$, garantissant un décrochage à l'emplanture avant les ailerons.
 
----
+### C. Structure RDM & Conception pour Impression 3D (Sans carbone dans les ailes)
+- Voilure en **LW-PLA** scindée en 3 tronçons par demi-aile ($\le 200\text{ mm}$, compatible plateau $220 \times 220\text{ mm}$).
+- Assemblage assuré par **tubes d'ailes imprimés à plat en PLA+** (avec méplat inférieur anti-rotation, évitant le délaminage inter-couches) logés dans l'épaisseur du SD7037 ($18{,}4\text{ mm}$ à l'emplanture) :
+  - Emplanture ($y=0$, $M = 8{,}24\text{ N}\cdot\text{m}$ à $6\,g$) : $\varnothing 14/6\text{ mm}$ → $\sigma = 31{,}7\text{ MPa}$ (**marge $+42\,\%$** face à $45\text{ MPa}$ adm.).
+  - Jonction $y=200\text{ mm}$ : $\varnothing 12/5\text{ mm}$ → $\sigma = 19{,}0\text{ MPa}$ (**marge $+137\,\%$**).
+  - Jonction $y=400\text{ mm}$ : $\varnothing 8\text{ mm}$ plein → $\sigma = 11{,}5\text{ MPa}$ (**marge $+292\,\%$**).
+  - Flèche théorique en bout d'aile (tubes seuls) : $18{,}4\text{ mm}$ à $1\,g$ et $110{,}2\text{ mm}$ à $6\,g$ ; masse totale des clés (2 ailes) : $119{,}4\text{ g}$.
 
-## 3. Démarche Scientifique & Résultats de l'Étude Aérodynamique
-
-### Étape 1 : Dimensionnement Analytique Préliminaire (Scripts Python automatisés)
-J'ai développé une suite de scripts Python (`dimensionnement.py`, `empennage_v.py`, `longeron.py`) articulés autour d'une source unique de vérité (`parametres.py`) permettant de recalculer dynamiquement les performances globales de l'appareil en cas de variation d'hypothèse :
-- **Surface alaire ($S$) :** $0.198\text{ m}^2$ ($19.8\text{ dm}^2$).
-- **Allongement ($AR$) :** $7.27$ (forme trapézoïdale : corde emplanture $c_r = 200\text{ mm}$, corde saumon $c_t = 130\text{ mm}$, effilement $\lambda = 0.65$).
-- **Corde moyenne aérodynamique (CMA) :** $\bar{c} = 167.5\text{ mm}$.
-- **Vitesse de décrochage calculée ($V_s$) :** $8.99\text{ m/s}$ ($32.4\text{ km/h}$) pour $C_{L,max} = 1.10$.
-- **Finesse maximale estimée de l'avion :** $11.4$ à $10.5\text{ m/s}$.
-- **Consommation & Autonomie théorique :** $54\text{ min}$ à $11.7\text{ m/s}$ avec batterie Li-ion 3S 3000 mAh (33.3 Wh à 80 % de décharge utile et 5 W d'avionique).
-- **Dimensionnement du longeron en flexion (Tube Carbone pultrudé $\varnothing 8/6\text{ mm}$) :**
-  - Moment fléchissant à l'emplanture à $6\,g$ : $M_f = 8.24\text{ N}\cdot\text{m}$.
-  - Moment quadratique : $I_z = 137.4\text{ mm}^4$.
-  - Contrainte maximale en flexion : $\sigma_{max} = 240\text{ MPa}$ pour une contrainte admissible de $600\text{ MPa}$.
-  - **Marge de sécurité : $+150\,\%$** $\rightarrow$ Dimensionnement validé.
-
-### Étape 2 : Analyse 2D Multi-profils sous XFLR5 (XFoil à bas Reynolds)
-Une campagne d'analyse comparative a été conduite à $Re = 140\,000$ (Reynolds de croisière) sur 5 profils candidats : *Clark Y*, *SD7037*, *E387*, *MH 32*, et *S7012*.
-- **Profil retenu pour la voilure : SD7037**
-  - **Finesse 2D :** pic maximal $C_l/C_d \approx 55$ à $C_l = 0.60$.
-  - **Facteur d'endurance :** pic de $C_l^{1.5}/C_d$ garantissant la puissance minimale requise en vol palier.
-  - **Stabilité de tangage :** $C_{m0} \approx -0.07$ (moment piqueur modéré n'imposant pas de traînée d'équilibrage excessive à l'empennage).
-  - **Comportement sain au décrochage :** courbe d'arrondi progressive, absence de perte de portance brutale.
-- **Profil retenu pour l'empennage : NACA 0009**
-  - Profil symétrique fin (9 % d'épaisseur relative), traînée minimale et réponse linéaire des gouvernes combinées.
-
-### Étape 3 : Simulation 3D Avion Complet (Vortex Lattice Method - VLM2)
-Modélisation de l'avion assemblé (aile trapézoïdale avec dièdre et vrillage + empennage en V papillon) :
-- **Optimisation du vrillage négatif (wash-out) :** $-1.5^\circ$ appliqué au saumon afin de garantir que l'emplanture décroche systématiquement avant les extrémités d'ailes, conservant ainsi l'autorité en roulis aux ailerons jusqu'aux très basses vitesses.
-- **Empennage en V (méthode de Purser & Campbell / NACA Report 823) :**
-  - Surface équivalente profondeur : $S_h = 271\text{ cm}^2$ ($V_h = 0.45$).
-  - Surface équivalente dérive : $S_v = 151\text{ cm}^2$ ($V_v = 0.035$).
-  - Surface développée totale : $S_V = 423\text{ cm}^2$ avec dièdre $\Gamma = 37.0^\circ$ (angle d'ouverture de $106^\circ$).
-- **Stabilité Statique & Point Neutre :**
-  - Centre de poussée au régime nominal ($\alpha = 3.5^\circ$, $V = 12\text{ m/s}$, $C_L = 0.508$) : $X_{CP} = 92.5\text{ mm}$.
-  - Centre de gravité positionné à : $X_{CG} = 65.0\text{ mm}$.
-  - Pente de moment de tangage $\frac{dC_m}{d\alpha} < 0$ strictement négative.
-  - **Marge statique stabilisée à $\approx 14\,\%$ de la CMA** $\rightarrow$ Stabilité passive robuste aux turbulences atmosphériques.
-
----
-
-## 4. Architecture Mécanique, CAO & Fabrication Additive
-
-### Conception Assistée par Ordinateur (Dassault Systèmes SolidWorks)
-- **Modélisation surfacique et volumique avancée :**
-  - Import automatique des profils aérodynamiques sous forme de courbes 3D discrétisées ($X, Y, Z$) issues de XFoil.
-  - Lissage volumique multi-sections avec respect rigoureux du vrillage aérodynamique et de l'alignement rectiligne de la ligne de quart avant.
-- **Conception pour l'impression 3D (DfAM) :**
-  - Découpage par la fonction *Scission* en 3 tronçons verticaux ($\le 200\text{ mm}$) pour compatibilité avec le volume d'impression de $220 \times 220 \times 250\text{ mm}$.
-  - Intégration d'un fourreau cylindrique ajusté ($\varnothing 8.2\text{ mm}$) avec tolérance de retrait pour tube carbone $\varnothing 8\text{ mm}$.
-  - Pions de centrage anti-torsion ($\varnothing 2\text{ mm}$) aux interfaces de tronçons.
-  - Matériau cible : **LW-PLA expansé** (moussage actif à $240^\circ\text{C}$, densité divisée par deux : $\rho \approx 0.45\text{ g/cm}^3$) imprimé en paroi simple ($0.4\text{ mm}$).
-
----
-
-## 5. Architecture Avionique & Sécurité des Vols
-
-- **Contrôleur de Vol & Firmware :** Choix validé d'**INAV** (comparé à Betaflight et ArduPilot par matrice de décision multicritères) pour sa gestion native des empennages en V (*ruddervators*) et ses algorithmes de navigation sécurisée.
-- **Gestion des pannes (Failsafe) :** Retour automatique au point de décollage (*Return to Home* - RTH) et maintien d'altitude autonome par GPS/baromètre en cas de rupture de la liaison radio commande.
-- **Maîtrise des risques (AMDEC Produit) :** Identification des modes de défaillance majeurs (sécurité de l'hélice arrière au lancer à la main, risque de centrage arrière, surchauffe du matériau thermoplastique) et mise en place d'actions préventives (mode auto-launch INAV, repères d'équilibrage physiques sur le fuselage).
-
----
-
-## 6. Glossaire & Notations Techniques Utilisées
-- **$C_L$, $C_D$, $C_m$ :** Coefficients adimensionnels de portance, de traînée et de moment de tangage.
-- **$Re$ (Nombre de Reynolds) :** Rapport des forces d'inertie sur les forces visqueuses ($Re = \frac{V \cdot c}{\nu}$).
-- **CMA ($\bar{c}$) :** Corde Moyenne Aérodynamique.
-- **$X_{CG}$ / $X_{NP}$ / Marge Statique :** Position du centre de gravité, du point neutre de l'avion complet, et distance relative définissant le degré de stabilité statique longitudinale.
-- **VLM2 (Vortex Lattice Method) :** Méthode de calcul 3D discrétisant les surfaces portantes en panneaux tourbillonnaires.
-- **DfAM :** *Design for Additive Manufacturing* (Conception optimisée pour la fabrication additive).
+### D. Avionique & Validation Expérimentale Prévue
+- **Électronique :** Matek F405-WING-V2 (3 rails BEC séparés, courant 220 A, microSD Blackbox), GPS+boussole M10Q-5883, récepteur ELRS RP1, servos digitaux EMAX ES3352 sur le V, mode `NAV LAUNCH` sécurisé pour hélice propulsive.
+- **Essais préparés (`06_Essais/`) :** caractérisation sur éprouvettes imprimées (à plat vs debout), essai statique de voilure à $4\,g$ et $6\,g$, banc de poussée statique et script Python d'exploitation des logs Blackbox INAV.

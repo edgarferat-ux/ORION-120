@@ -8,7 +8,7 @@ Ce tutoriel est conçu pour t'accompagner pas à pas dans **SolidWorks**, même 
 1. [Prise en main de l'interface & Navigation 3D](#1-prise-en-main-de-linterface--navigation-3d)
 2. [La logique fondamentale de SolidWorks](#2-la-logique-fondamentale-de-solidworks)
 3. [Tutoriel Pratique n°1 : Modéliser l'Aile Complète (Loft / Lissage)](#3-tutoriel-pratique-n1--modéliser-laile-complète-loft--lissage)
-4. [Tutoriel Pratique n°2 : Intégrer le Longeron Carbone $\varnothing 8\text{ mm}$](#4-tutoriel-pratique-n2--intégrer-le-longeron-carbone-varnothing-8text-mm)
+4. [Tutoriel Pratique n°2 : Intégrer les Clés d'Ailes Imprimées 3D (Sans Carbone)](#4-tutoriel-pratique-n2--intégrer-les-clés-dailes-imprimées-3d-sans-carbone)
 5. [Tutoriel Pratique n°3 : Découper l'Aile en 3 Tronçons pour l'Impression 3D](#5-tutoriel-pratique-n3--découper-laile-en-3-tronçons-pour-limpression-3d)
 6. [Tutoriel Pratique n°4 : Modéliser le Fuselage Pod (Cockpit + Support Moteur)](#6-tutoriel-pratique-n4--modéliser-le-fuselage-pod-cockpit--support-moteur)
 7. [Tutoriel Pratique n°5 : L'Empennage en V](#7-tutoriel-pratique-n5--lempennage-en-v)
@@ -100,21 +100,26 @@ Une aile d'avion est une surface aérodynamique évolutive (la corde passe de $2
 
 ---
 
-## 4. Tutoriel Pratique n°2 : Intégrer le Longeron Carbone $\varnothing 8\text{ mm}$
+## 4. Tutoriel Pratique n°2 : Intégrer les Clés d'Ailes Imprimées 3D (Sans Carbone)
 
-Pour résister au facteur de charge extrême de $6\,g$ calculé en Phase 1 sans rompre, notre longeron en tube de carbone pultrudé $\varnothing 8\,\text{mm}$ (intérieur $6\,\text{mm}$) traverse toute l'aile d'un bout à l'autre.
+Pour résister au facteur de charge extrême de $6\,g$ (EX-12) **sans tube carbone**, les tronçons sont reliés par des **tubes en PLA+ imprimés à plat** (couches orientées dans le sens de l'envergure pour éviter la rupture entre couches) :
 
-1. Sélectionne la face plane de l'emplanture de l'aile (la face à $Z=0$).
+- **Clé centrale d'emplanture ($y = 0$) :** $\varnothing_{\text{ext}} = 14,0\text{ mm}$ (trou interne $\varnothing 6\text{ mm}$, méplat de $1\text{ mm}$ dessous), longueur $280\text{ mm}$ (traverse le pod et pénètre de $110\text{ mm}$ dans chaque aile).
+- **Clés jonction $y = 200\text{ mm}$ :** $\varnothing_{\text{ext}} = 12,0\text{ mm}$ (trou $\varnothing 5\text{ mm}$, méplat $1\text{ mm}$), longueur $160\text{ mm}$.
+- **Clés jonction $y = 400\text{ mm}$ :** $\varnothing_{\text{ext}} = 8,0\text{ mm}$ plein, longueur $120\text{ mm}$.
+
+### Comment modéliser les logements dans SolidWorks :
+1. Sélectionne la face plane de l'emplanture de l'aile ($Z=0$).
 2. Clique sur **Esquisse** et appuie sur **`Ctrl + 8`**.
-3. Prends l'outil **Cercle**.
-4. Place le centre du cercle à l'intérieur du profil :
-   - Distance horizontale depuis le bord d'attaque : **`50.00 mm`** (exactement 25 % de la corde d'emplanture).
-   - Position verticale : centre-le au milieu de l'épaisseur du profil.
-5. Avec la **Cotation intelligente**, règle le diamètre du cercle à **`8.20 mm`**.
-   *(Pourquoi 8.2 mm au lieu de 8.0 mm ? En impression 3D FDM, les trous circulaires ont toujours tendance à rétrécir légèrement d'environ 0.15 à 0.2 mm. Avec 8.2 mm de diamètre modélisé, ton tube carbone coulissera à la perfection, sans forcer ni avoir de jeu).*
-6. Va dans l'onglet **Fonctions** → **Enlèvement de matière extrudé** (*Extruded Cut*).
-7. Condition de fin : choisis **À travers tout** (*Through All*).
-8. Valide ✔️. L'aile est percée d'un bout à l'autre de manière rectiligne !
+3. Trace un cercle centré à **$X = 52,0\text{ mm}$** du bord d'attaque (zone d'épaisseur maximale du SD7037 : $18,4\text{ mm}$) et centré verticalement dans l'épaisseur.
+4. Règle le diamètre à **`14.30 mm`** *(jeu de $+0,3\text{ mm}$ pour compenser le retrait d'impression FDM et laisser coulisser la clé sans forcer)*. Ajoute un petit méplat horizontal en bas de la section pour correspondre à la face plate d'impression de la clé (empêche toute rotation !).
+5. Fonction **Enlèvement de matière extrudé** sur **`115 mm`** de profondeur.
+6. Après la scission en 3 tronçons (étape suivante), répète la même opération aux jonctions :
+   - sur les faces à $y = 200\text{ mm}$ : diamètre **`12.30 mm`** sur **`85 mm`** de profondeur de part et d'autre ;
+   - sur les faces à $y = 400\text{ mm}$ : diamètre **`8.30 mm`** sur **`65 mm`** de profondeur.
+7. Pense à ajouter une coque interne (fourreau) de $1,2\text{ mm}$ d'épaisseur autour des perçages pour que les efforts à $6\,g$ ne poinçonnent pas la mousse LW-PLA.
+
+*(Voir [`Checklist_Modelisation_SolidWorks.md`](Checklist_Modelisation_SolidWorks.md) pour le tableau récapitulatif complet).*
 
 ---
 
@@ -140,9 +145,8 @@ Une demi-aile fait $600\text{ mm}$. Ton plateau d'imprimante 3D standard fait $2
 8. Valide ✔️. Tu as maintenant tes 3 pièces autonomes prêtes à être envoyées vers le slicer d'impression 3D !
 
 ### Pions de centrage anti-rotation :
-Sur les faces de jonction entre les tronçons (à 200 mm et 400 mm) :
-- Ajoute deux petits perçages de **$\varnothing 2.2\text{ mm}$** profonds de $10\text{ mm}$ situés vers 70 % de la corde.
-- On y insérera de petits bouts de tige carbone $\varnothing 2\text{ mm}$ pour verrouiller l'alignement angulaire lors de l'assemblage au terrain.
+Sur les faces de jonction entre les tronçons (à 200 mm et 400 mm), vers **$X = 115\text{ mm}$** (58 % de la corde) :
+- Ajoute un perçage de **$\varnothing 6,3\text{ mm}$** profond de $45\text{ mm}$ de part et d'autre (pour un petit tube/pion imprimé en PLA+ de $\varnothing 6,0\text{ mm} \times 80\text{ mm}$) ; à l'emplanture ($y = 0$), prévois **$\varnothing 8,3\text{ mm}$** pour un pion arrière $\varnothing 8,0\text{ mm} \times 200\text{ mm}$. Cela verrouille parfaitement le calage angulaire entre tronçons.
 
 ---
 
@@ -151,7 +155,7 @@ Sur les faces de jonction entre les tronçons (à 200 mm et 400 mm) :
 Le fuselage d'ORION-120 est un "pod" profilé aérodynamique qui accueille :
 - À l'avant : la caméra FPV inclinable et la batterie Li-ion 3S.
 - Au centre : le contrôleur de vol INAV monté à plat avec flèche vers l'avant, le récepteur radio et le GPS sur le dessus.
-- À l'arrière : le couple moteur pour hélice propulsive et le passage de la poutre en tube de carbone $\varnothing 10\text{ mm}$ vers l'empennage.
+- À l'arrière : le couple moteur pour hélice propulsive (surélevé sur pylône ou pod décalé pour dégager les $\varnothing 230\text{ mm}$ d'une hélice 9") et la fixation de la poutre vers l'empennage ($\varnothing 24/20\text{ mm}$ si imprimée en 3D, ou manchon $\varnothing 10,2\text{ mm}$ si tube carbone de queue).
 
 ### Les étapes de modélisation du Pod :
 1. **Nouveau fichier Pièce** → `ORION120_Fuselage_Pod.SLDPRT`.
@@ -168,8 +172,8 @@ Le fuselage d'ORION-120 est un "pod" profilé aérodynamique qui accueille :
    - Épaisseur de paroi : **`1.6 mm`** (soit 4 périmètres de buse 0.4 mm, très solide pour atterrissage sur le ventre).
    - Valide ✔️. L'intérieur de ton fuselage est creux et prêt à recevoir l'électronique !
 6. À l'arrière du pod :
-   - Trace un bossage circulaire avec 4 trous entraxe $16 \times 19\text{ mm}$ (standard moteur brushless taille 2212 ou 2216).
-   - Un perçage horizontal $\varnothing 10.2\text{ mm}$ pour insérer et coller la poutre carbone de liaison vers la queue.
+   - Trace un bossage circulaire de 4 à 5 mm d'épaisseur avec 4 trous entraxe $16 \times 19\text{ mm}$ (compatible moteur 2212 et 2814), dégagé d'au moins $120\text{ mm}$ au-dessus de l'axe de la poutre arrière pour laisser passer l'hélice 9".
+   - Prévois le manchon de la poutre arrière (diamètre selon choix : $\varnothing 24,3\text{ mm}$ si poutre imprimée 3D, ou $\varnothing 10,2\text{ mm}$ si tube carbone arrière).
 
 ---
 
@@ -184,8 +188,8 @@ L'empennage en V se compose de deux dérives inclinées à **$37.0^\circ$** par 
 3. Réaliser le **Lissage** entre les deux profils NACA 0009.
 4. Créer la fente d'articulation de la gouverne :
    - À 70 % de la corde (soit les derniers 30 % arrières), réalise un enlèvement de matière biseauté à $45^\circ$ pour permettre un débattement de $\pm 20^\circ$ du ruddervator.
-5. Support de fixation sur la poutre :
-   - Crée une pièce centrale en V à $106^\circ$ d'angle intérieur avec un manchon clipsable / vissable sur le tube carbone $\varnothing 10\text{ mm}$.
+5. Support de fixation et calage :
+   - Crée une pièce centrale en V à $106^\circ$ d'angle intérieur avec un calage négatif de **$-2,2^\circ$** (nez de l'empennage légèrement incliné vers le bas par rapport à l'aile pour équilibrer la croisière) et un manchon ajusté sur la poutre arrière.
 
 ---
 
@@ -196,15 +200,14 @@ C'est ici que toute la puissance de la démarche d'ingénieur prend son sens :
 1. Clique sur **Nouveau** → **Assemblage** (`.SLDASM`).
 2. Insère le **Fuselage Pod** (fixé sur l'origine).
 3. Insère l'**Aile gauche** et l'**Aile droite** (par contrainte de symétrie ou assemblage des tronçons).
-4. Insère le **Tube carbone $\varnothing 8\text{ mm}$** dans le fourreau de l'aile (contrainte de concentricité).
-5. Insère la **Poutre arrière $\varnothing 10\text{ mm}$** et l'**Empennage en V**.
+4. Insère les **Clés d'ailes imprimées 3D ($\varnothing 14/6$, $\varnothing 12/5$, $\varnothing 8$)** dans les fourreaux de l'aile (contrainte de concentricité + méplat).
+5. Insère la **Poutre arrière** et l'**Empennage en V**.
 6. **Assigner les matériaux réalistes pour calculer le poids et le centrage :**
-   - Clic droit sur les pièces imprimées → **Matériau** → Attribuer un plastique avec la densité équivalente du LW-PLA expansé ($\approx 0.45\text{ g/cm}^3$) ou du PLA standard ($1.24\text{ g/cm}^3$).
-   - Tube carbone → Attribuer *Fibre de carbone* ($\approx 1.55\text{ g/cm}^3$).
-   - Insère des blocs représentant la batterie ($160\text{ g}$), le moteur ($65\text{ g}$) et les servos ($4 \times 9\text{ g}$).
+   - Clic droit sur les pièces imprimées → **Matériau** → Attribuer une densité équivalente de **LW-PLA expansé** ($\approx 0,55\text{ g/cm}^3$) pour l'aile/empennage et **PLA+** ($1,24\text{ g/cm}^3$) pour les clés d'ailes et le fuselage.
+   - Insère des blocs représentant la batterie ($160\text{ à }215\text{ g}$), le moteur ($75\text{ g}$), la Matek F405 ($25\text{ g}$) et les servos ($4 \times 10\text{–}12\text{ g}$).
 7. Va dans l'onglet **Évaluer** → **Propriétés de masse** :
    - SolidWorks calcule automatiquement la **masse totale** exacte et la **position $X, Y, Z$ du centre de gravité**.
-   - Vérifie que le centre de gravité se trouve bien à **$X = 65\text{ mm} \pm 3\text{ mm}$** en arrière du bord d'attaque, conformément à notre étude XFLR5 !
+   - Vérifie que le centre de gravité se trouve bien à **$X = 80\text{ mm} \pm 3\text{ mm}$** en arrière du bord d'attaque d'emplanture (marge statique 12 %, conforme à notre étude XFLR5 !).
    - *Si le CG est trop arrière :* avance simplement le pack batterie vers le nez du pod jusqu'à obtenir l'alignement parfait.
 
 ---

@@ -7,20 +7,22 @@ Prix indicatifs (fin 2026), **à mettre à jour avec les vrais prix d'achat**. C
 | Poste | Composant | Qté | Prévu (€) | Réel (€) |
 |---|---|---|---|---|
 | Structure | Bobine de LW-PLA 1 kg | 2 | 70 | |
-| Structure | Bobine de PLA ou PETG (pièces renforcées) | 1 | 20 | |
-| Structure | Tubes carbone (longeron Ø8, poutre Ø10–12) | 1 lot | 30 | |
-| Structure | Visserie, colle cyanoacrylate, charnières, tringles | 1 lot | 25 | |
-| Propulsion | Moteur sans balais, taille 2212 ou 2216 | 1 | 25 | |
-| Propulsion | Contrôleur moteur (ESC) 30–40 A | 1 | 25 | |
-| Propulsion | Hélices propulsives 8–9 pouces | 3 | 15 | |
-| Commandes | Servos 9 g à pignons métal | 4 | 35 | |
-| Avionique | Contrôleur de vol compatible INAV, format aile | 1 | 60 | |
-| Avionique | Module GPS avec compas | 1 | 25 | |
-| Avionique | Récepteur ExpressLRS | 1 | 20 | |
-| FPV | Caméra et émetteur vidéo, avec antenne | 1 | 50 | |
-| Énergie | Batterie Li-ion 3S 3000 mAh (ou LiPo 3S 2200 mAh) | 2 | 70 | |
-| Divers | Câbles, connecteurs XT60, gaine | 1 lot | 20 | |
-| **Total avion** | | | **≈ 490** | |
+| Structure | Bobine de PLA+ 1 kg (clés d'ailes, pod, poutre, couple moteur) | 1 | 25 | |
+| Structure | Tube carbone poutre arrière *(optionnel, si non imprimée)* | 1 | 0–15 | |
+| Structure | Visserie (M3 nylon/acier), colle cyanoacrylate, charnières, tringles | 1 lot | 25 | |
+| Propulsion | Moteur sans balais (2212 ou 2814 900 KV si pack ≥ 4S) | 1 | 35 | |
+| Propulsion | Contrôleur moteur (ESC) 40 A BLHeli_S | 1 | 25 | |
+| Propulsion | Hélices propulsives repliables 9 pouces | 3 | 15 | |
+| Commandes | Servos : 2× EMAX ES3352 (V-tail) + 2× 9 g métal (ailerons) | 4 | 45 | |
+| Avionique | Contrôleur de vol Matek F405-WING-V2 (INAV) | 1 | 48 | |
+| Avionique | Module GPS + boussole Matek M10Q-5883 | 1 | 30 | |
+| Avionique | Récepteur RadioMaster RP1 (ExpressLRS 2,4 GHz) | 1 | 18 | |
+| FPV | Caméra et émetteur vidéo analogique 1 W + antenne *(ou Walksnail ~150 €)* | 1 | 70 | |
+| Énergie | Pack Li-ion 3S1P 4200 mAh Molicel P42A *(ou 4S1P ~55 €)* | 2 | 85 | |
+| Divers | Câbles, connecteurs XT60, condensateur Low-ESR, gaine | 1 lot | 20 | |
+| **Total avion** | | | **≈ 511** | |
+
+*(Budget cible de 500 € tenu avec 1 seul pack batterie au démarrage ≈ 468 €, voir détails dans [Composants_et_Prix.md](Composants_et_Prix.md)).*
 
 ## B. Équipement (réutilisable sur d'autres projets)
 
