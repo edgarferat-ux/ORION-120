@@ -34,18 +34,18 @@ Les scénarios 4S et 3S2P incluent +20 g pour un moteur 2814 et un contrôleur 4
 
 | Composant | Caractéristiques | Prix indicatif | Remarque |
 |---|---|---|---|
-| **SunnySky X2814 900 KV** (recommandé si batterie ≥ 4S ou masse > 1,1 kg) | Poussée ≈ 1,5 à 1,8 kg selon hélice et tension | 35 à 45 \$ | Réputé pour l'endurance, bon rapport qualité/prix |
-| T-Motor AT2814 | Poussée ≈ 1,6 à 2 kg | 55 à 75 \$ | Meilleur rendement, plus cher |
-| Surpass/Hobbywing 2814 880 KV | Poussée ≈ 1,4 à 1,6 kg | 20 à 30 \$ | Option économique |
+| **SunnySky X2814 900 KV** (recommandé si batterie ≥ 4S ou masse > 1,1 kg) | Poussée ≈ 1,5 à 1,8 kg selon hélice et tension | 35 à 45 USD | Réputé pour l'endurance, bon rapport qualité/prix |
+| T-Motor AT2814 | Poussée ≈ 1,6 à 2 kg | 55 à 75 USD | Meilleur rendement, plus cher |
+| Surpass/Hobbywing 2814 880 KV | Poussée ≈ 1,4 à 1,6 kg | 20 à 30 USD | Option économique |
 | Moteur 2212 | Pour avions de 500 à 800 g | — | La recherche le juge trop petit à 1,1 kg avec batterie lourde (chauffe, rendement). Acceptable seulement en configuration de référence 3S, à vérifier au banc de poussée |
-| Contrôleur moteur 40 à 50 A *(estimation)* | BLHeli_S ou équivalent, avec BEC séparé si besoin | 20 à 30 \$ *(estimation)* | La carte de vol Matek fournit déjà 5 V pour l'électronique |
-| Hélice repliable 9 à 10", pas 4,5 à 6 | Repliable = survie à l'atterrissage sur le ventre avec hélice propulsive | 10 à 15 \$ *(estimation)* | À tester au banc (poussée, courant) |
+| Contrôleur moteur 40 à 50 A *(estimation)* | BLHeli_S ou équivalent, avec BEC séparé si besoin | 20 à 30 USD *(estimation)* | La carte de vol Matek fournit déjà 5 V pour l'électronique |
+| Hélice repliable 9 à 10", pas 4,5 à 6 | Repliable = survie à l'atterrissage sur le ventre avec hélice propulsive | 10 à 15 USD *(estimation)* | À tester au banc (poussée, courant) |
 
 KV conseillé : **850 à 900 KV pour 4S ou 3S2P**, environ 1 100 KV si on reste strictement en 3S.
 
 ### Contrôleur de vol (INAV)
 
-**Matek F405-WING-V2** : 40 à 50 \$, 25 g.
+**Matek F405-WING-V2** : 40 à 50 USD, 25 g.
 - Processeur STM32F405, gyroscope ICM42688-P, baromètre DPS310, OSD intégré (puce AT7456E), lecteur microSD pour la boîte noire.
 - Entrée 9 à 30 V (3S à 6S), capteur de courant 220 A intégré, 10 sorties PWM, 6 UART.
 - Régulateurs intégrés : 5 V (2 A) pour l'électronique, 9/12 V (2 A) pour la vidéo, et une sortie **5 / 6 / 7,2 V à 5 A pour les servos**, utile avec les 4 servos du V.
@@ -55,27 +55,27 @@ KV conseillé : **850 à 900 KV pour 4S ou 3S2P**, environ 1 100 KV si on reste 
 
 | Composant | Masse | Prix indicatif | Remarque |
 |---|---|---|---|
-| **Matek M10Q-5883** (GPS + boussole) | 8 g | 25 à 34 \$ | À préférer : INAV a besoin d'une boussole pour le retour au départ fiable |
-| BetaFPV GPS M10 | 2,5 à 3,2 g | 15 à 22 \$ | Léger et peu cher, vérifier la présence d'une boussole avant achat |
+| **Matek M10Q-5883** (GPS + boussole) | 8 g | 25 à 34 USD | À préférer : INAV a besoin d'une boussole pour le retour au départ fiable |
+| BetaFPV GPS M10 | 2,5 à 3,2 g | 15 à 22 USD | Léger et peu cher, vérifier la présence d'une boussole avant achat |
 
 ### Radio
 
-**RadioMaster RP1** (récepteur ExpressLRS 2,4 GHz) : 2,2 g, 15 à 19 \$. Il faut un émetteur compatible ExpressLRS (non chiffré ici).
+**RadioMaster RP1** (récepteur ExpressLRS 2,4 GHz) : 2,2 g, 15 à 19 USD. Il faut un émetteur compatible ExpressLRS (non chiffré ici).
 
 ### Servos pour le V (4 gouvernes de profondeur/dérive : 2 servos, plus 2 si ailerons)
 
 | Composant | Masse | Couple | Prix indicatif | Remarque |
 |---|---|---|---|---|
-| **EMAX ES3352** (numérique, 2 roulements) | 12,4 g | 2,4 kg·cm (4,8 V), 2,8 kg·cm (6 V) | 12 à 18 \$ | Mince (9,2 mm) : bon pour l'empennage. Mieux centré, donc moins de dérive de trim |
-| Servo 9 g métal générique | 9 à 13 g | 1,8 à 2,2 kg·cm | 3 à 6 \$ | Économique, mais jeu et dérive du centre à la longue, gênants sur un V où chaque panneau fait tangage et lacet |
+| **EMAX ES3352** (numérique, 2 roulements) | 12,4 g | 2,4 kg·cm (4,8 V), 2,8 kg·cm (6 V) | 12 à 18 USD | Mince (9,2 mm) : bon pour l'empennage. Mieux centré, donc moins de dérive de trim |
+| Servo 9 g métal générique | 9 à 13 g | 1,8 à 2,2 kg·cm | 3 à 6 USD | Économique, mais jeu et dérive du centre à la longue, gênants sur un V où chaque panneau fait tangage et lacet |
 
 ### Vidéo FPV
 
 | Option | Masse (caméra + émetteur) | Prix du matériel embarqué | Prix avec lunettes ou écran | Remarque |
 |---|---|---|---|---|
-| **Analogique** | 8 à 20 g | 45 à 100 \$ | 150 à 400 \$ | Le plus léger, dégradation progressive, image moyenne. Utilise l'OSD de la Matek |
-| **Walksnail Avatar** | 24 à 26 g | 130 à 170 \$ | 450 à 600 \$ | HD, bien supporté par INAV, plus léger que DJI |
-| DJI O4 Air Unit | 32 à 40 g | 220 à 290 \$ | 900 \$ et plus | HD, plus cher et plus encombrant, écosystème fermé |
+| **Analogique** | 8 à 20 g | 45 à 100 USD | 150 à 400 USD | Le plus léger, dégradation progressive, image moyenne. Utilise l'OSD de la Matek |
+| **Walksnail Avatar** | 24 à 26 g | 130 à 170 USD | 450 à 600 USD | HD, bien supporté par INAV, plus léger que DJI |
+| DJI O4 Air Unit | 32 à 40 g | 220 à 290 USD | 900 USD et plus | HD, plus cher et plus encombrant, écosystème fermé |
 
 Choix raisonnable pour commencer : **analogique** si le budget est serré, **Walksnail** si tu veux la HD. À trancher dans la matrice de décision.
 
@@ -83,8 +83,8 @@ Choix raisonnable pour commencer : **analogique** si le budget est serré, **Wal
 
 | Pack | Masse | Prix indicatif | Remarque |
 |---|---|---|---|
-| Cellule Molicel P42A 21700 | 65 à 68 g | 4 à 7 \$ la cellule | 4,2 Ah, 3,6 V nominal, 30 à 45 A max |
-| Pack 3S1P 4200 mAh | 210 à 225 g | 15 à 22 \$ si assemblé soi-même, 35 à 50 \$ tout fait | Premier pas conseillé |
+| Cellule Molicel P42A 21700 | 65 à 68 g | 4 à 7 USD la cellule | 4,2 Ah, 3,6 V nominal, 30 à 45 A max |
+| Pack 3S1P 4200 mAh | 210 à 225 g | 15 à 22 USD si assemblé soi-même, 35 à 50 USD tout fait | Premier pas conseillé |
 | Pack 4S1P 4200 mAh | 275 à 295 g | à calculer (4 cellules + câblage) | Nécessite un moteur 2814 |
 | Pack 4S2P 8400 mAh | 550 à 580 g | à calculer | Hors cahier des charges actuel |
 
@@ -96,14 +96,14 @@ Hypothèse : moteur 2814, contrôleur 40 A, hélice, 2 à 4 servos EMAX, Matek F
 
 | Poste | Bas | Haut |
 |---|---|---|
-| Motorisation (moteur, contrôleur, hélice) | 65 \$ | 105 \$ |
-| Servos (2 à 4 EMAX) | 24 \$ | 72 \$ |
-| Contrôleur de vol | 40 \$ | 50 \$ |
-| GPS avec boussole | 25 \$ | 34 \$ |
-| Récepteur | 15 \$ | 19 \$ |
-| Vidéo (analogique ou Walksnail) | 45 \$ | 170 \$ |
-| Batterie 3S1P 4200 mAh | 35 \$ | 50 \$ |
-| **Total électronique** | **≈ 250 \$** | **≈ 500 \$** |
+| Motorisation (moteur, contrôleur, hélice) | 65 USD | 105 USD |
+| Servos (2 à 4 EMAX) | 24 USD | 72 USD |
+| Contrôleur de vol | 40 USD | 50 USD |
+| GPS avec boussole | 25 USD | 34 USD |
+| Récepteur | 15 USD | 19 USD |
+| Vidéo (analogique ou Walksnail) | 45 USD | 170 USD |
+| Batterie 3S1P 4200 mAh | 35 USD | 50 USD |
+| **Total électronique** | **≈ 250 USD** | **≈ 500 USD** |
 
 À ajouter : structure (LW-PLA, PLA+ pour clés d'ailes, visserie, voir [Budget.md](Budget.md)), émetteur radio compatible ExpressLRS, chargeur, lunettes ou écran FPV. Le budget de 500 € du cahier des charges (hors imprimante et radio) est tenable avec l'option analogique, serré avec le Walksnail.
 

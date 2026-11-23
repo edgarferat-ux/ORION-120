@@ -27,12 +27,12 @@ Détails : [Matrices de décision](01_Etude_Preliminaire/Matrice_decision.md) ·
 | Grandeur | Valeur |
 |---|---|
 | Envergure / surface alaire | 1,20 m / 19,8 dm² (allongement 7,27, CMA 167,5 mm) |
-| Profil retenu (XFLR5 Re = 140k) | **SD7037** ($C_l/C_d = 55,4$ en croisière, max $64,5$, vrillage $-1,5^\circ$) |
+| Profil retenu (XFLR5 Re = 140k) | **SD7037** (C<sub>l</sub>/C<sub>d</sub> = 55,4 en croisière, max 64,5, vrillage -1,5°) |
 | Vitesse de décrochage (à 1,10 kg) | 9,0 m/s (32 km/h) |
-| Croisière à 12 m/s (1,10 kg) | $C_L = 0,618$ ($\alpha = 4,7^\circ$) · $C_{D0} = 0,033$ (retenu 0,035) · finesse max 11,4 |
-| Stabilité & centrage (VLM2) | Point neutre $X_{NP} = 100,3\text{ mm}$ → centrage **$X_{CG} = 80\text{ mm}$** (marge statique **12,0 %**) |
+| Croisière à 12 m/s (1,10 kg) | C<sub>L</sub> = 0,618 (α = 4,7°) · C<sub>D0</sub> = 0,033 (retenu 0,035) · finesse max 11,4 |
+| Stabilité & centrage (VLM2) | Point neutre X<sub>NP</sub> = 100,3 mm → centrage **X<sub>CG</sub> = 80 mm** (marge statique **12,0 %**) |
 | Autonomie théorique (avionique 10 W) | ≈ 46 min (3S 3000 mAh) / ≈ 62 min (3S 4200 mAh P42A, *à confirmer en vol*) |
-| Structure ailes (PLA+ à plat, 6 g) | Tubes étagés $\varnothing 14/6 \to 12/5 \to 8\text{ mm}$, $\sigma_{\max} = 31,7\text{ MPa}$ (**marge +42 %**) |
+| Structure ailes (PLA+ à plat, 6 g) | Tubes étagés Ø 14/6 → 12/5 → 8 mm, σ<sub>max</sub> = 31,7 MPa (**marge +42 %**) |
 
 Détails : [Note de dimensionnement](02_Aerodynamique/Note_dimensionnement.md) · [Synthèse XFLR5](02_Aerodynamique/Synthese_Aero_XFLR5.md) · [Note Structure](04_Structure/Note_Structure_Impression3D.md)
 

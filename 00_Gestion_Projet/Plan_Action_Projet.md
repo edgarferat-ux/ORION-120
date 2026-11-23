@@ -27,18 +27,18 @@ Ce document organise l'ensemble du projet et sépare clairement ce qui est **dé
 ## 2. Tes tâches immédiates : Modélisation 3D SolidWorks (`03_CAO/`)
 
 Suis l'ordre de [`Checklist_Modelisation_SolidWorks.md`](../03_CAO/Checklist_Modelisation_SolidWorks.md) :
-1. **Clés d'ailes (`ORION120_Cles_Ailes.SLDPRT`) :** tubes $\varnothing 14/6$, $\varnothing 12/5$ et $\varnothing 8$ avec méplat de 1 mm dessous (impression à plat) + pions arrière anti-rotation.
+1. **Clés d'ailes (`ORION120_Cles_Ailes.SLDPRT`) :** tubes Ø 14/6, Ø 12/5 et Ø 8 avec méplat de 1 mm dessous (impression à plat) + pions arrière anti-rotation.
 2. **Demi-aile et 3 tronçons (`ORION120_Aile_Troncon1/2/3.SLDPRT`) :** lissage SD7037 (`200 → 130 mm`, recul `17,5 mm`, vrillage `-1,5°`), logements de clés avec jeu `+0,3 mm` et fourreau interne `1,2 mm`, découpe aileron (`y = 210 → 460 mm`) et logement servo sur T2, scission à `200` et `400 mm`.
 3. **Empennage en V (`ORION120_Empennage_V.SLDPRT`) :** lissage NACA 0009 (`130 → 80 mm`, portée latérale `250 mm`), dièdre `37°`, calage `-2,2°`, gouvernes `30 %` de corde.
 4. **Fuselage pod + poutre (`ORION120_Fuselage_Pod.SLDPRT`) :** trappe batterie `21700`, platine Matek `54×36 mm`, caméra avant, dégagement hélice `9"` (`R = 115 mm`), poignée de lancer loin de l'hélice.
-5. **Assemblage général (`ORION120_Assemblage_General.SLDASM`) :** vérifier que **$X_{CG} = 80 \pm 3\text{ mm}$** sous *Propriétés de masse*.
+5. **Assemblage général (`ORION120_Assemblage_General.SLDASM`) :** vérifier que **X<sub>CG</sub> = 80 ± 3 mm** sous *Propriétés de masse*.
 
 ---
 
 ## 3. Ce qui suivra après ta modélisation 3D (Séquence jusqu'au vol)
 
 1. **Tests d'impression & éprouvettes (Phase 4) :** imprimer 1 tronçon test LW-PLA + 4 éprouvettes PLA+, valider le jeu des clés et mesurer la contrainte de rupture réelle.
-2. **Revue CDR :** figer la CAO si l'assemblage confirme $X_{CG} = 80\text{ mm}$ et la masse visée ; imprimer l'avion complet.
-3. **Banc moteur & avionique (Phase 5) :** souder la Matek F405-WING-V2, tester la poussée statique ($\ge 0,6 \times \text{poids}$), charger l'aile assemblée à $4\,g$ puis $6\,g$, valider la portée ELRS et le failsafe `RTH` sans hélice.
+2. **Revue CDR :** figer la CAO si l'assemblage confirme X<sub>CG</sub> = 80 mm et la masse visée ; imprimer l'avion complet.
+3. **Banc moteur & avionique (Phase 5) :** souder la Matek F405-WING-V2, tester la poussée statique (≥ 0,6 × poids), charger l'aile assemblée à 4 g puis 6 g, valider la portée ELRS et le failsafe `RTH` sans hélice.
 4. **Revue FRR → Premier vol (Phase 6) :** test de plané, premier vol à vue au club FFAM, puis mesure d'autonomie en vol FPV avec export Blackbox INAV.
 5. **Valorisation (Phase 7) :** compiler le rapport PDF final dans Overleaf et exporter des rendus SolidWorks + photos pour le poster A3 et le portfolio.

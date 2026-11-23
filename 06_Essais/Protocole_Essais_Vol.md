@@ -20,10 +20,10 @@ Objectif : valider en conditions réelles les exigences de vol (**EX-05, EX-08, 
 
 - [ ] Structure intacte : aucune fissure aux collages ni jeu dans les tringles des gouvernes.
 - [ ] Ailes verrouillées : clés d'ailes engagées à fond, verrouillage mécanique (vis nylon / clip) serré.
-- [ ] **Centrage vérifié** aux repères physiques sous l'aile (**$X_{CG} = 80\text{ mm} \pm 3\text{ mm}$** du bord d'attaque d'emplanture).
+- [ ] **Centrage vérifié** aux repères physiques sous l'aile (**X<sub>CG</sub> = 80 mm ± 3 mm** du bord d'attaque d'emplanture).
 - [ ] Batterie chargée et sanglée solidement (ne doit pas bouger au lancer).
 - [ ] Sens de débattement des gouvernes vérifié en modes `MANUAL` **et** `ANGLE`.
-- [ ] GPS verrouillé ($\ge 8$ satellites), point `HOME` enregistré.
+- [ ] GPS verrouillé (≥ 8 satellites), point `HOME` enregistré.
 - [ ] Test de coupure radio à courte distance au sol (vérification de la réponse `RTH` sur les gouvernes sans hélice ou moteur désarmé).
 
 ---
@@ -38,7 +38,7 @@ Objectif : valider en conditions réelles les exigences de vol (**EX-05, EX-08, 
 3. Atterrissage moteur coupé face au vent, contrôle immédiat de la température moteur/ESC et des collages.
 
 ### Vol 2 — Caractérisation des vitesses et validation sécurité
-1. **Décrochage en altitude (> 80 m, EX-08) :** réduire progressivement les gaz en palier, noter la vitesse minimale avant abattée (comparer avec $V_s = 9,0\text{ m/s}$ prévu). Vérifier que l'aile s'enfonce droit sans partir en vrille brutale (validation du vrillage $-1,5^\circ$).
+1. **Décrochage en altitude (> 80 m, EX-08) :** réduire progressivement les gaz en palier, noter la vitesse minimale avant abattée (comparer avec V<sub>s</sub> = 9,0 m/s prévu). Vérifier que l'aile s'enfonce droit sans partir en vrille brutale (validation du vrillage -1,5°).
 2. **Validation RTH (EX-14) :** à 80–100 m de distance face au vent, activer le mode `RTH` par interrupteur et vérifier que l'avion revient spontanément vers le point de départ et orbite.
 
 ### Vol 3 — Vol de performance et comparaison théorie / mesure (EX-05, EX-09)
@@ -48,8 +48,8 @@ Objectif : valider en conditions réelles les exigences de vol (**EX-05, EX-08, 
 
 | Grandeur | Prévu (Python / XFLR5) | Mesuré en vol | Écart (%) | Explication physique |
 |---|---|---|---|---|
-| Vitesse de décrochage $V_s$ | 9,0 m/s | | | |
+| Vitesse de décrochage V<sub>s</sub> | 9,0 m/s | | | |
 | Puissance électrique en palier à 12 m/s | ≈ 36 W (avec 10 W avionique) | | | |
-| Taux de chute plané (finesse réelle $L/D$) | ≈ 11,4 (finesse max) | | | |
+| Taux de chute plané (finesse réelle L/D) | ≈ 11,4 (finesse max) | | | |
 | Autonomie extrapolée (à 80 % batterie) | ≈ 45 min (3S 3000) / ≈ 63 min (3S 4200) | | | |
 | Incidence de croisière à 12 m/s | ≈ 4,7° (VLM2) | | | |

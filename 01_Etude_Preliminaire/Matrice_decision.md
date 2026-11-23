@@ -44,10 +44,10 @@ Méthode : chaque option reçoit une note de 1 à 5 par critère, multipliée pa
 
 | Critère (poids) | Clark Y | **SD7037** | E387 | MH 32 |
 |---|---|---|---|---|
-| Finesse en croisière à $C_L \approx 0,62$ (5) | 3 *(47,8)* | **5 *(55,4)*** | 2 *(43,0, bulbe)* | **5 *(54,4)*** |
-| Comportement et $C_{L,\max}$ au décrochage (4) | 5 *(1,31)* | **4 *(1,26 doux)*** | 4 *(1,24)* | 2 *(1,14)* |
+| Finesse en croisière à C<sub>L</sub> ≈ 0,62 (5) | 3 *(47,8)* | **5 *(55,4)*** | 2 *(43,0, bulbe)* | **5 *(54,4)*** |
+| Comportement et C<sub>L,max</sub> au décrochage (4) | 5 *(1,31)* | **4 *(1,26 doux)*** | 4 *(1,24)* | 2 *(1,14)* |
 | Épaisseur pour clés d'ailes imprimées (4) | 5 *(11,7 %)* | **4 *(9,2 % = 18,4 mm)*** | 3 *(9,1 %)* | 3 *(8,7 %)* |
-| Moment piqueur modéré $C_m$ (2) | 3 *(-0,090)* | **4 *(-0,078)*** | 3 *(-0,085)* | 5 *(-0,062)* |
+| Moment piqueur modéré C<sub>m</sub> (2) | 3 *(-0,090)* | **4 *(-0,078)*** | 3 *(-0,085)* | 5 *(-0,062)* |
 | Facilité d'impression 3D (2) | 5 | **4** | 4 | 4 |
 | **Total** | **71** | **73** | **52** | **63** |
 

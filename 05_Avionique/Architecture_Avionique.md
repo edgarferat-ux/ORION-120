@@ -72,13 +72,22 @@ flowchart TD
     CURRENT --> BEC_9V
 
     %% Alimentations régulées
-    BEC_SERVO -->|"Rail 6V dédié"| S1 & S2 & S3 & S4
-    BEC_5V -->|"5V propre"| MCU & ELRS & GPS
-    BEC_9V -->|"9V/12V filtré"| VTX & CAM
+    BEC_SERVO -->|"Rail 6V dédié"| S1
+    BEC_SERVO -->|"Rail 6V dédié"| S2
+    BEC_SERVO -->|"Rail 6V dédié"| S3
+    BEC_SERVO -->|"Rail 6V dédié"| S4
+    BEC_5V -->|"5V propre"| MCU
+    BEC_5V -->|"5V propre"| ELRS
+    BEC_5V -->|"5V propre"| GPS
+    BEC_9V -->|"9V/12V filtré"| VTX
+    BEC_9V -->|"9V/12V filtré"| CAM
 
     %% Signaux logiques et bus
-    MCU -->|"PWM S1 (DShot / PWM)"| ESC
-    MCU -->|"PWM S2, S3, S4, S5"| S1 & S2 & S3 & S4
+    MCU -->|"PWM S1"| ESC
+    MCU -->|"PWM S2"| S1
+    MCU -->|"PWM S3"| S2
+    MCU -->|"PWM S4"| S3
+    MCU -->|"PWM S5"| S4
     ELRS -->|"Bus CRSF (UART2 Tx/Rx)"| MCU
     GPS -->|"Protocole UBLOX (UART1 Tx/Rx)"| MCU
     GPS -->|"Bus I2C (SDA / SCL) Boussole"| MCU
@@ -111,7 +120,7 @@ flowchart TD
 
 ## 4. Bilan de Puissance Électrique de Bord
 
-Hypothèse de tension nominale : pack Li-ion 3S ($11,1\text{ V}$) ou 4S ($14,8\text{ V}$).
+Hypothèse de tension nominale : pack Li-ion 3S (11,1 V) ou 4S (14,8 V).
 
 | Sous-système | Tension nominale | Consommation max (Pointe) | Consommation moyenne (Croisière) | Source alimentation |
 |---|---|---|---|---|
@@ -136,6 +145,6 @@ Pour fiabiliser la réception des signaux faibles (GPS et radio) et éviter les 
    - **GPS / Magnétomètre :** monté sur le dessus du fuselage ou sur une aile, le plus loin possible du moteur brushless et des câbles de puissance (minimum 10 cm) pour éviter de fausser la boussole.
    - **Émetteur vidéo (VTX) :** placé à l'arrière ou sur un côté, éloigné de l'antenne radio ExpressLRS de 2,4 GHz pour éviter l'intermodulation.
 2. **Filtrage de puissance :**
-   - Ajout d'un condensateur Low-ESR ($35\text{ V} - 470\,\mu\text{F}$ à $1000\,\mu\text{F}$) soudé directement sur les pads de batterie de la carte Matek afin d'absorber les pics de tension inductifs générés par l'ESC lors des variations de gaz.
+   - Ajout d'un condensateur Low-ESR (35 V – 470 µF à 1 000 µF) soudé directement sur les pads de batterie de la carte Matek afin d'absorber les pics de tension inductifs générés par l'ESC lors des variations de gaz.
 3. **Sécurité Failsafe (RTH) :**
    - INAV est paramétré pour déclencher la procédure `RTH` (Return-To-Home) automatique après 1 seconde de coupure radio : montée automatique à 80 m d'altitude de sécurité, retour en ligne droite vers les coordonnées de décollage enregistrées, puis circuit d'attente circulaire (*loiter*) au-dessus du pilote.

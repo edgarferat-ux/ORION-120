@@ -15,6 +15,6 @@ Avant de figer la géométrie d'ORION-120, les caractéristiques cibles ont ét�
 
 ## Synthèse de positionnement
 
-1. **Charge alaire (54–56 g/dm²) :** intermédiaire entre un planeur pur (~35 g/dm²) et un porteur FPV lourd (~65 g/dm²). Assure un décrochage modéré ($V_s \approx 9,0\text{ m/s}$, facilement lançable à la main) tout en résistant au vent en croisière (12–15 m/s).
-2. **Allongement ($AR = 7,27$) :** légèrement inférieur à un planeur 1,6 m ($AR \approx 9$), imposé par la corde d'emplanture de 200 mm nécessaire pour tenir sur un plateau $220\text{ mm}$ tout en conservant une épaisseur suffisante pour loger les clés d'ailes imprimées 3D ($\varnothing 14/6\text{ mm}$).
+1. **Charge alaire (54–56 g/dm²) :** intermédiaire entre un planeur pur (~35 g/dm²) et un porteur FPV lourd (~65 g/dm²). Assure un décrochage modéré (V<sub>s</sub> ≈ 9,0 m/s, facilement lançable à la main) tout en résistant au vent en croisière (12–15 m/s).
+2. **Allongement (AR = 7,27) :** légèrement inférieur à un planeur 1,6 m (AR ≈ 9), imposé par la corde d'emplanture de 200 mm nécessaire pour tenir sur un plateau 220 mm tout en conservant une épaisseur suffisante pour loger les clés d'ailes imprimées 3D (Ø 14/6 mm).
 3. **Configuration empennage en V + propulsif :** reprise des porteurs FPV éprouvés (type Mini Talon), avec deux gouvernes seulement et une caméra avant totalement dégagée.

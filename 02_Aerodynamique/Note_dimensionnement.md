@@ -24,18 +24,18 @@ Aile trapézoïdale : corde de 200 mm à l'emplanture (contrainte du plateau d'i
 
 | Grandeur | Formule | Valeur |
 |---|---|---|
-| Surface S | $S = b\,(c_r + c_t)/2$ | 0,198 m² |
-| Allongement | $AR = b^2/S$ | 7,27 |
-| Effilement | $\lambda = c_t/c_r$ | 0,65 |
-| Corde moyenne aéro (CMA) | $\bar c = \tfrac{2}{3} c_r \tfrac{1+\lambda+\lambda^2}{1+\lambda}$ | 167,5 mm (à 279 mm de l'axe) |
-| Charge alaire (à 1,10 kg) | $m/S$ | 55,6 g/dm² |
+| Surface S | S = b (c<sub>r</sub> + c<sub>t</sub>)/2 | 0,198 m² |
+| Allongement | AR = b²/S | 7,27 |
+| Effilement | λ = c<sub>t</sub>/c<sub>r</sub> | 0,65 |
+| Corde moyenne aéro (CMA) | c̄ = (2/3) · c<sub>r</sub> · (1 + λ + λ²) / (1 + λ) | 167,5 mm (à 279 mm de l'axe) |
+| Charge alaire (à 1,10 kg) | m/S | 55,6 g/dm² |
 
 ## 3. Performances (à M = 1,10 kg, avionique 10 W)
 
 | Grandeur | Valeur | Exigence |
 |---|---|---|
-| Vitesse de décrochage $V_s=\sqrt{2W/(\rho S C_{L,max})}$ | **8,99 m/s** (32 km/h) | EX-08 ≤ 10 m/s ✅ |
-| Finesse max $\tfrac{1}{2\sqrt{C_{D0}k}}$ | **11,4** à 10,5 m/s (CL = 0,80) | — |
+| Vitesse de décrochage V<sub>s</sub> = √(2W / (ρ · S · C<sub>L,max</sub>)) | **8,99 m/s** (32 km/h) | EX-08 ≤ 10 m/s ✅ |
+| Finesse max 1 / (2 · √(C<sub>D0</sub> · k)) | **11,4** à 10,5 m/s (CL = 0,80) | — |
 | Croisière à 12 m/s | CL = 0,62 ; CD = 0,056 ; puissance aéro 11,7 W (élec. totale ≈ 35,7 W) | EX-09 ✅ |
 | Autonomie théorique max (V ≥ 1,3 Vs) avec pack 3S 3000 mAh (33,3 Wh) | **≈ 46 min** à 11,7 m/s | EX-05 ≥ 30 min ✅ |
 | Autonomie théorique à 12 m/s avec pack 3S 4200 mAh (46,6 Wh) | **≈ 62 min** | EX-05 ✅ |
@@ -52,7 +52,7 @@ Calculée dans [`trainee_parasite.py`](scripts/trainee_parasite.py) à partir de
 | Aile (SD7037 + majoration +20 % stries/joints 3D) | 0,0156 | 47,9 % |
 | Fuselage pod (frottement turbulent + forme + caméra FPV) | 0,0074 | 22,8 % |
 | Interférences, guignols, antennes, moteur/hélice repliée | 0,0055 | 16,9 % |
-| Empennage en V (NACA 0009, $S_V = 423\text{ cm}^2$) | 0,0031 | 9,4 % |
+| Empennage en V (NACA 0009, S<sub>V</sub> = 423 cm²) | 0,0031 | 9,4 % |
 | Poutre arrière | 0,0010 | 3,0 % |
 | **Total CD0 estimé** | **0,0326** | **100 %** |
 
@@ -85,9 +85,9 @@ Calculée dans [`trainee_parasite.py`](scripts/trainee_parasite.py) à partir de
 
 ## 7. Empennage en V (Purser & Campbell) et Structure (tubes imprimés 3D)
 
-- **Empennage en V (bras de levier 0,55 m) :** $S_h = 271\text{ cm}^2$, $S_v = 151\text{ cm}^2$, **$S_V = 423\text{ cm}^2$** (2 × 211 cm²), dièdre **$\Gamma = 36,7^\circ$** (107° d'ouverture).
+- **Empennage en V (bras de levier 0,55 m) :** S<sub>h</sub> = 271 cm², S<sub>v</sub> = 151 cm², **S<sub>V</sub> = 423 cm²** (2 × 211 cm²), dièdre **Γ = 36,7°** (107° d'ouverture).
 - **Clés d'ailes imprimées en 3D (sans carbone) :** tubes en **PLA+ imprimés à plat** (couches alignées dans l'envergure), étagés sur les 3 tronçons :
-  - Emplanture ($y = 0$) : $\varnothing 14/6\text{ mm}$ → $M = 8,24\text{ N}\cdot\text{m}$ → $\sigma = 31,7\text{ MPa}$ pour 45 MPa admissibles (**marge +42 %**).
-  - Jonction $y = 200\text{ mm}$ : $\varnothing 12/5\text{ mm}$ → $\sigma = 19,0\text{ MPa}$ (**marge +137 %**).
-  - Jonction $y = 400\text{ mm}$ : $\varnothing 8\text{ mm}$ plein → $\sigma = 11,5\text{ MPa}$ (**marge +292 %**).
+  - Emplanture (y = 0) : Ø 14/6 mm → M = 8,24 N·m → σ = 31,7 MPa pour 45 MPa admissibles (**marge +42 %**).
+  - Jonction y = 200 mm : Ø 12/5 mm → σ = 19,0 MPa (**marge +137 %**).
+  - Jonction y = 400 mm : Ø 8 mm plein → σ = 11,5 MPa (**marge +292 %**).
   - Détails complets (déformée, méplat anti-rotation, renfort de peau) : [`Note_Structure_Impression3D.md`](../04_Structure/Note_Structure_Impression3D.md).
