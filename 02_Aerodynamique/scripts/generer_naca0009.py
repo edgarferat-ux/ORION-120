@@ -1,4 +1,6 @@
 """Génération des coordonnées d'un profil NACA 4 chiffres symétrique (ex: NACA 0009)."""
+from pathlib import Path
+
 import numpy as np
 
 def generate_naca0009():
@@ -17,7 +19,7 @@ def generate_naca0009():
     x_all = np.concatenate([xu, xl])
     y_all = np.concatenate([yu, yl])
 
-    path = "c:/Users/edgar/OneDrive/Bureau/Antigrarrr/ORION-120/02_Aerodynamique/profils/naca0009.dat"
+    path = Path(__file__).resolve().parent.parent / "profils" / "naca0009.dat"
     with open(path, "w", encoding="utf-8") as f:
         f.write("NACA 0009\n")
         for xi, yi in zip(x_all, y_all):

@@ -5,8 +5,9 @@ X (mm)   Y (mm)   Z (mm)
 """
 from pathlib import Path
 
-PROFILS_DIR = Path("c:/Users/edgar/OneDrive/Bureau/Antigrarrr/ORION-120/02_Aerodynamique/profils")
-CAO_PROFILES_DIR = Path("c:/Users/edgar/OneDrive/Bureau/Antigrarrr/ORION-120/03_CAO/courbes_profils")
+CAO_DIR = Path(__file__).resolve().parent
+PROFILS_DIR = CAO_DIR.parent / "02_Aerodynamique" / "profils"
+CAO_PROFILES_DIR = CAO_DIR / "courbes_profils"
 CAO_PROFILES_DIR.mkdir(parents=True, exist_ok=True)
 
 

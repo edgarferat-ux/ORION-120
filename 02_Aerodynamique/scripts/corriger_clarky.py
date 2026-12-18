@@ -1,7 +1,7 @@
 """Correction du format de coordonnées pour Clark Y (conversion vers format continu Selig)."""
 from pathlib import Path
 
-path = Path("c:/Users/edgar/OneDrive/Bureau/Antigrarrr/ORION-120/02_Aerodynamique/profils/clarky.dat")
+path = Path(__file__).resolve().parent.parent / "profils" / "clarky.dat"
 with open(path, "r", encoding="utf-8") as f:
     lines = [l.strip() for l in f if l.strip()]
 
