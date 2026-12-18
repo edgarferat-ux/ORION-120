@@ -13,7 +13,7 @@ Résultats produits par [`run_all.py`](scripts/run_all.py) à partir des hypoth�
 |---|---|---|
 | Masse max au décollage (EX-03) | 1,10 kg | Cible initiale ; voir § 5 pour l'impact batterie 4200 mAh / clés imprimées |
 | CL max avion | 1,10 | SD7037 donne 1,26 en 2D à Re=140k ; 1,10 est prudent en 3D sans volets |
-| CD0 | 0,035 | Vérifié par [`trainee_parasite.py`](scripts/trainee_parasite.py) : somme analytique = 0,0326 |
+| CD0 | 0,035 | Vérifié par [`trainee_parasite.py`](scripts/trainee_parasite.py) : somme analytique = 0,0333 (V de 525 cm²) |
 | Facteur d'Oswald e | 0,80 | Raymer : 0,83 (aile + empennage V donne e = 1,02 en inviscide VLM2) |
 | Rendement de propulsion | 0,456 | Hélice 0,60 × moteur 0,80 × contrôleur moteur 0,95 |
 | Puissance avionique moyenne | 10,0 W | Cohérent avec le bilan électrique de [`Architecture_Avionique.md`](../05_Avionique/Architecture_Avionique.md) (~9,8 W) |
@@ -49,14 +49,14 @@ Calculée dans [`trainee_parasite.py`](scripts/trainee_parasite.py) à partir de
 
 | Poste | Contribution CD0 | Part |
 |---|---|---|
-| Aile (SD7037 + majoration +20 % stries/joints 3D) | 0,0156 | 47,9 % |
-| Fuselage pod (frottement turbulent + forme + caméra FPV) | 0,0074 | 22,8 % |
-| Interférences, guignols, antennes, moteur/hélice repliée | 0,0055 | 16,9 % |
-| Empennage en V (NACA 0009, S<sub>V</sub> = 423 cm²) | 0,0031 | 9,4 % |
+| Aile (SD7037 + majoration +20 % stries/joints 3D) | 0,0156 | 46,8 % |
+| Fuselage pod (frottement turbulent + forme + caméra FPV) | 0,0074 | 22,2 % |
+| Interférences, guignols, antennes, moteur/hélice repliée | 0,0055 | 16,5 % |
+| Empennage en V (NACA 0009, S<sub>V</sub> = 525 cm² retenus) | 0,0038 | 11,4 % |
 | Poutre arrière | 0,0010 | 3,0 % |
-| **Total CD0 estimé** | **0,0326** | **100 %** |
+| **Total CD0 estimé** | **0,0333** | **100 %** |
 
-→ La valeur `CD0 = 0,035` retenue dans `parametres.py` inclut une petite marge conservatrice (+7 %).
+→ La valeur `CD0 = 0,035` retenue dans `parametres.py` inclut une petite marge conservatrice (+5 %).
 
 ## 5. Nombres de Reynolds
 
@@ -73,7 +73,7 @@ Calculée dans [`trainee_parasite.py`](scripts/trainee_parasite.py) à partir de
 | Fuselage pod + poutre arrière (PLA/LW-PLA) | 225 g | 225 g |
 | Empennage en V (LW-PLA + guignols) | 50 g | 50 g |
 | Moteur + ESC 40 A + hélice repliable | 105 g | 105 g |
-| Servos (2× EMAX ES3352 + 2× 9 g) | 45 g | 45 g |
+| Servos (4× EMAX ES3352 : 2 V + 2 ailerons) | 45 g | 45 g |
 | Contrôleur de vol Matek F405 + GPS M10Q + RP1 | 36 g | 36 g |
 | Caméra + émetteur vidéo FPV (analogique / Walksnail) | 30 g | 30 g |
 | Câblage, visserie, colle, divers | 60 g | 60 g |
@@ -85,7 +85,7 @@ Calculée dans [`trainee_parasite.py`](scripts/trainee_parasite.py) à partir de
 
 ## 7. Empennage en V (Purser & Campbell) et Structure (tubes imprimés 3D)
 
-- **Empennage en V (bras de levier 0,55 m) :** S<sub>h</sub> = 271 cm², S<sub>v</sub> = 151 cm², **S<sub>V</sub> = 423 cm²** (2 × 211 cm²), dièdre **Γ = 36,7°** (107° d'ouverture).
+- **Empennage en V (bras de levier 0,55 m) :** le calcul Purser & Campbell donne un **minimum de 423 cm²** (S<sub>h</sub> = 271 cm², S<sub>v</sub> = 151 cm², Γ = 36,7° brut). Le V retenu (CAO/XFLR5 : corde 130 → 80 mm sur 250 mm développés le long du panneau) fait **S<sub>V</sub> = 525 cm²** (2 × 262,5 cm², +24 % de marge), soit S<sub>h</sub> ≈ 335 cm² et S<sub>v</sub> ≈ 190 cm² équivalentes, S<sub>V</sub>/S<sub>aile</sub> = 26,5 %, dièdre **Γ = 37,0°** (106° d'ouverture) ; longueur projetée ≈ 200 mm par panneau (envergure du V ≈ 400 mm). X<sub>NP</sub>, X<sub>CG</sub> et calage −2,2° ont été obtenus sous XFLR5 avec cette géométrie.
 - **Clés d'ailes imprimées en 3D (sans carbone) :** tubes en **PLA+ imprimés à plat** (couches alignées dans l'envergure), étagés sur les 3 tronçons :
   - Emplanture (y = 0) : Ø 14/6 mm → M = 8,24 N·m → σ = 31,7 MPa pour 45 MPa admissibles (**marge +42 %**).
   - Jonction y = 200 mm : Ø 12/5 mm → σ = 19,0 MPa (**marge +137 %**).

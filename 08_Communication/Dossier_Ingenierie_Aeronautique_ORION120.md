@@ -10,7 +10,7 @@
 
 > **Projet Ingénierie Drone Voilure Fixe 1,2 m (ORION-120) — 2026–2027**
 > - **Conception & Gestion :** Cahier des charges aéronautique (18 exigences chiffrées), matrices de décision, AMDEC et pilotage par revues (SRR, PDR, CDR).
-> - **Étude Aérodynamique :** Dimensionnement analytique Python (charge alaire 55,6 g/dm², bilan traînée C<sub>D0</sub>=0,0326, décrochage 9,0 m/s). Analyse 2D/3D sous XFLR5 (XFoil/VLM2) : sélection du profil SD7037 (C<sub>l</sub>/C<sub>d</sub> = 55,4 en croisière, max 64,5), vrillage -1,5°, empennage en V (423 cm², dièdre 37°), extraction du point neutre (X<sub>NP</sub>=100,3 mm) et recalibrage du centrage à X<sub>CG</sub>=80 mm (marge statique 12,0 %).
+> - **Étude Aérodynamique :** Dimensionnement analytique Python (charge alaire 55,6 g/dm², bilan traînée C<sub>D0</sub>=0,0333, décrochage 9,0 m/s). Analyse 2D/3D sous XFLR5 (XFoil/VLM2) : sélection du profil SD7037 (C<sub>l</sub>/C<sub>d</sub> = 55,4 en croisière, max 64,5), vrillage -1,5°, empennage en V (525 cm² retenus pour 423 cm² minimum calculés, dièdre 37°), extraction du point neutre (X<sub>NP</sub>=100,3 mm) et recalibrage du centrage à X<sub>CG</sub>=80 mm (marge statique 12,0 %).
 > - **Structure RDM & CAO SolidWorks :** Conception 100 % imprimable en 3D (LW-PLA 3 tronçons pour plateau 220 mm) avec tubes d'ailes imprimés à plat en PLA+ (Ø 14/6 → Ø 12/5 → Ø 8 mm), validés en flexion à 6 g (marge +42 % à +292 %).
 > - **Avionique :** Matek F405-WING-V2 sous INAV, GPS+boussole M10Q-5883 (failsafe RTH), ExpressLRS, servos digitaux EMAX ES3352 et protocole d'essais Blackbox.
 
@@ -25,7 +25,7 @@ Projet personnel visant à concevoir, simuler, fabriquer et instrumenter en vol 
 1. **Géométrie & Performances (1,10 kg, avionique 10 W) :**
    - Surface alaire S = 0,198 m², allongement AR = 7,27, effilement λ = 0,65, CMA c̄ = 167,5 mm.
    - Vitesse de décrochage V<sub>s</sub> = 8,99 m/s, finesse maximale estimée 11,4, autonomie théorique estimée à 46 min (pack 3S 3000 mAh) ou 62 min (pack 3S 4200 mAh Molicel P42A, à vérifier en vol).
-   - Bilan analytique de traînée parasite (`trainee_parasite.py`) : C<sub>D0</sub> = 0,0326 (marge conservatrice 0,035 retenue).
+   - Bilan analytique de traînée parasite (`trainee_parasite.py`) : C<sub>D0</sub> = 0,0333 (marge conservatrice 0,035 retenue).
 2. **Sélection des profils sous XFLR5 (Re = 140 000, N<sub>crit</sub> = 9) :**
    - Comparatif de 4 profils sur les données réelles d'`ORION120_aero.xfl` : **SD7037** (C<sub>l</sub>/C<sub>d</sub> = 55,4 en croisière à C<sub>l</sub>=0,64, max 64,5, C<sub>L,max</sub> = 1,260 doux), face au MH 32 (54,4 / C<sub>L,max</sub>=1,144), Clark Y (47,8) et E387 (43,0 en croisière à cause d'un bulbe laminaire). Empennage : **NACA 0009** symétrique.
 3. **Simulation 3D VLM2 & Recalibrage du centrage :**

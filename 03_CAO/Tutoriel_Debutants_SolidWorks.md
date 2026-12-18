@@ -136,8 +136,8 @@ Une demi-aile fait 600 mm. Ton plateau d'imprimante 3D standard fait 220 × 220 
 5. Clique sur **Couper la pièce**.
 6. Dans le tableau qui apparaît en dessous, coche les **3 corps résultants** :
    - Corps 1 : Tronçon Emplanture (0 → 200 mm)
-   - Corps 2 : Tronçon Intermédiaire avec aileron (200 → 400 mm)
-   - Corps 3 : Tronçon Saumon (400 → 600 mm)
+   - Corps 2 : Tronçon Intermédiaire lisse, sans aileron (200 → 400 mm)
+   - Corps 3 : Tronçon Saumon avec aileron (400 → 600 mm ; aileron y = 410 → 590 mm et servo ES3352)
 7. Coche l'option pour enregistrer les corps scindés sous des fichiers distincts :
    - `ORION120_Aile_Troncon1.SLDPRT`
    - `ORION120_Aile_Troncon2.SLDPRT`
@@ -161,7 +161,7 @@ Le fuselage d'ORION-120 est un "pod" profilé aérodynamique qui accueille :
 1. **Nouveau fichier Pièce** → `ORION120_Fuselage_Pod.SLDPRT`.
 2. Sur le **Plan de face**, trace la silhouette latérale du fuselage :
    - Longueur totale : **`380 mm`**.
-   - Hauteur max : **`65 mm`** (permet d'accueillir un pack Li-ion 3S ou LiPo 3S 2200 mAh).
+   - Hauteur max : **`65 mm`** (permet d'accueillir un pack Li-ion 3S assemblé en faisceau triangle ≈ 44 × 40 × 75 mm, ou un 4S en carré 2 × 2 ≈ 44 × 44 × 75 mm ; un pack à plat 75 × 66 × 23 mm ne rentre pas).
    - Largeur : **`60 mm`**.
    - Forme profilée goutte d'eau (arrondie à l'avant, affinée vers l'arrière).
 3. Utilise la fonction **Bossage extrudé** symétrique (**Plan milieu**) de **`60 mm`**, ou un lissage à 3 sections pour une forme très arrondie.
@@ -184,7 +184,7 @@ L'empennage en V se compose de deux dérives inclinées à **37.0°** par rappor
 1. **Nouveau fichier Pièce** → `ORION120_Empennage_V_Panneau.SLDPRT`.
 2. Importer les deux sections avec **Insertion** → **Courbe XYZ** :
    - Emplanture de la dérive : `03_CAO/courbes_profils/NACA0009_chord130mm_baseV.txt`
-   - Saumon de la dérive : `03_CAO/courbes_profils/NACA0009_chord80mm_saumonV.txt` (décalé sur un plan à 250 mm).
+   - Saumon de la dérive : `03_CAO/courbes_profils/NACA0009_chord80mm_saumonV.txt` (sur un plan décalé de 250 mm : le panneau est modélisé à plat, puis incliné du dièdre de 37°, ce qui fait ≈ 200 mm en projection horizontale ; surface du V : 525 cm²).
 3. Réaliser le **Lissage** entre les deux profils NACA 0009.
 4. Créer la fente d'articulation de la gouverne :
    - À 70 % de la corde (soit les derniers 30 % arrières), réalise un enlèvement de matière biseauté à 45° pour permettre un débattement de ± 20° du ruddervator.

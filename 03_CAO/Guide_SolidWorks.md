@@ -37,9 +37,10 @@ L'axe principal se situe à **X = 52,0 mm** en arrière du bord d'attaque d'empl
   - Logement externe (sur 85 mm avant y = 200 mm) : **Ø 12,3 mm** avec méplat.
 - **Tronçon 2 (200 → 400 mm) :**
   - Logement interne (85 mm) : **Ø 12,3 mm** ; logement externe (65 mm avant y = 400 mm) : **Ø 8,3 mm**.
-  - Logement du servo d'aileron (`23 × 12 × 28 mm`) et découpe de l'aileron (y = 210 → 460 mm).
+  - Tronçon lisse **sans gouverne** ; prévoir le passage de la gaine Ø 8 mm du câble servo d'aileron (traversée de y = 400 et y = 200 jusqu'à l'emplanture).
 - **Tronçon 3 (400 → 600 mm) :**
   - Logement interne (65 mm) : **Ø 8,3 mm**.
+  - Logement du servo d'aileron **EMAX ES3352** (`23,2 × 9,2 × 24,0 mm`, ≈ y = 420–480 mm, vers 35–45 % de corde où le profil fait ≥ 11 mm) et découpe de l'aileron en une seule pièce (y = 410 → 590 mm). La coupe d'impression à y = 400 interdisait l'aileron 210 → 460 mm en une pièce.
 - **Tube/pions anti-rotation arrière :** à **X = 115 mm** (58 % de corde), perçages Ø 8,3 mm (emplanture) et Ø 6,3 mm (jonctions) pour verrouiller le calage angulaire entre tronçons.
 - **Renfort de fourreau :** modéliser une paroi de fourreau de **1,2 mm** à l'emplanture reliée à 2 nervures internes pour éviter le matage du LW-PLA sous charge à 6 g.
 
@@ -48,6 +49,6 @@ L'axe principal se situe à **X = 52,0 mm** en arrière du bord d'attaque d'empl
 ## 3. Découpage, Empennage et Centrage (X<sub>CG</sub> = 80 mm)
 
 - **Scission (Split) :** scinder la demi-aile aux plans y = 200 mm et y = 400 mm pour tenir sur un plateau 220 × 220 × 250 mm (EX-06).
-- **Empennage en V :** lissage `NACA 0009` (130 → 80 mm sur 250 mm), dièdre **37,0°**, calage **-2,2°** par rapport à l'aile (équilibre en croisière).
+- **Empennage en V :** lissage `NACA 0009` (130 → 80 mm sur 250 mm développés le long du panneau, 525 cm² au total), dièdre **37,0°**, calage **-2,2°** par rapport à l'aile (équilibre en croisière).
 - **Dégagement hélice propulsive :** prévoir ≥ 120 mm de rayon libre autour du moteur (pylône moteur surélevé ou poutre décalée sous le disque hélice 9").
 - **Vérification du centrage dans l'assemblage :** vérifier sous *Évaluer > Propriétés de masse* que **X<sub>CG</sub> = 80 ± 3 mm** derrière le bord d'attaque d'emplanture (marge statique 12 % pour X<sub>NP</sub> = 100,3 mm).

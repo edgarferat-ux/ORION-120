@@ -53,7 +53,7 @@ Pour chaque profil (notamment SD7037, Clark Y, E387, MH32, S7012) :
    - Flèche bord d'attaque : ajustée (`+17,5 mm` au saumon) pour avoir l'axe du longeron/clés rectiligne au quart avant (25 % de la corde).
    - Profil retenu issu de la phase 2D (ex: SD7037).
 3. Ajouter l'empennage en V :
-   - Surface totale : 423 cm² (211 cm² par panneau).
+   - Surface totale : 525 cm² (262,5 cm² par panneau : corde 130 → 80 mm sur 250 mm développés le long du panneau). Le calcul Purser & Campbell (`empennage_v.py`) donne 423 cm² comme minimum requis.
    - Dièdre Γ = 36.7° par rapport à l'horizontale.
    - Bras de levier l<sub>t</sub> = 0.55 m.
    - Profil : `NACA 0009`.

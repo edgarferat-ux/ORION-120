@@ -29,10 +29,10 @@ def main():
     k_surface_3d = 1.20
     cd0_aile = cd_aile_lisse * k_surface_3d  # ~ 0,0156
 
-    # 2. Empennage en V (NACA 0009 : Cd0_2D ~ 0,0125 à Re=80k-100k, surface 0,0423 m²)
-    S_V = 0.0423
+    # 2. Empennage en V (NACA 0009 : Cd0_2D ~ 0,0125 à Re=80k-100k, surface 0,0525 m²)
+    S_V = 0.0525  # V retenu CAO/XFLR5 : 2 x (130+80)/2 x 250 mm ; 0,0423 = minimum de empennage_v.py
     cd_v_lisse = 0.0125
-    cd0_empennage = cd_v_lisse * 1.15 * (S_V / S)  # ~ 0,0031
+    cd0_empennage = cd_v_lisse * 1.15 * (S_V / S)  # ~ 0,0038
 
     # 3. Fuselage pod (L = 0,38 m, largeur 0,060 m, hauteur 0,065 m -> d_eq = 0,070 m)
     L_pod = 0.38
@@ -56,7 +56,7 @@ def main():
     print("\n=== ORION-120 : bilan analytique de traînée parasite (V = 12 m/s) ===")
     lignes = [
         ("Aile (SD7037 + rugosité 3D +20 %)", cd0_aile),
-        ("Empennage en V (NACA 0009, SV=423 cm²)", cd0_empennage),
+        ("Empennage en V (NACA 0009, SV=525 cm²)", cd0_empennage),
         ("Fuselage pod (frottement + forme + FPV)", cd0_pod),
         ("Poutre arrière (tube Ø24 mm)", cd0_poutre),
         ("Interférences, guignols, antennes, moteur", cd0_divers),

@@ -46,8 +46,8 @@ flowchart TD
     end
 
     subgraph COMMANDES["4. Servomoteurs (Empennage V & Ailerons)"]
-        S1["Servo 1 : Aileron Gauche (9g)"]
-        S2["Servo 2 : Aileron Droit (9g)"]
+        S1["Servo 1 : Aileron Gauche (ES3352)"]
+        S2["Servo 2 : Aileron Droit (ES3352)"]
         S3["Servo 3 : Ruddervator Gauche (EMAX ES3352)"]
         S4["Servo 4 : Ruddervator Droit (EMAX ES3352)"]
     end

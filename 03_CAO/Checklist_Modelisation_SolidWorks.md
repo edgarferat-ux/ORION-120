@@ -13,7 +13,7 @@ Ce document réunit **toutes les cotes exactes, tolérances d'impression 3D et e
 | **Flèche bord d'attaque** | Recul de **17,5 mm** au saumon | Aligne la ligne à **25 % de corde (X = 50,0 mm)** droite |
 | **Vrillage négatif (*wash-out*)** | **-1,5°** au saumon | Pivote autour du point (X=50 mm, Y=0) (nez vers le bas) |
 | **Découpage demi-aile** | 3 tronçons de **200 mm** | Plans de scission à y = 200 mm et y = 400 mm |
-| **Profil empennage en V** | `NACA 0009` ([`courbes_profils/`](courbes_profils/)) | Base 130 mm, sommet 80 mm, portée latérale 250 mm |
+| **Profil empennage en V** | `NACA 0009` ([`courbes_profils/`](courbes_profils/)) | Base 130 mm, sommet 80 mm, **250 mm développés le long du panneau** (≈ 200 mm projetés ; 525 cm² au total) |
 | **Dièdre et calage du V** | **Γ = 37,0°**, calage **-2,2°** | Angle entre panneaux 106° ; -2,2° nez vers le bas pour trim croisière |
 | **Bras de levier du V** | 550 mm | Distance entre X=50 mm de l'aile et 25% de la base du V |
 | **Centrage cible (X<sub>CG</sub>)** | **80,0 mm** derrière BA emplanture | Marge statique = **12,0 %** (X<sub>NP</sub> = 100,3 mm) ; prévoir 2 repères bosselés sous l'aile |
@@ -40,13 +40,13 @@ Ce document réunit **toutes les cotes exactes, tolérances d'impression 3D et e
 
 | Composant | Dimensions (L × l × h, mm) | Emplacement & contraintes CAO |
 |---|---|---|
-| **Batterie Li-ion 3S1P / 4S1P (21700)** | 3S : **75 × 66 × 23** (ou triangulaire ≈ 44 × 44) · 4S : **75 × 88 × 23** | Compartiment avant du pod sur rail coulissant (course ± 30 mm pour ajuster X<sub>CG</sub> = 80 mm + sangle velcro) |
+| **Batterie Li-ion 3S1P / 4S1P (21700)** | 3S : faisceau **triangle ≈ 44 × 40 × 75** · 4S (option) : faisceau **carré 2 × 2 ≈ 44 × 44 × 75** (les packs à plat 75 × 66 × 23 / 75 × 88 × 23 sont abandonnés : ils ne rentrent pas dans le pod 60 × 65 mm) | Compartiment avant du pod sur rail coulissant (course ± 30 mm pour ajuster X<sub>CG</sub> = 80 mm + sangle velcro) |
 | **Contrôleur Matek F405-WING-V2** | **54 × 36 × 13** (trous 30,5 × 30,5) | Platine centrale plane horizontale, flèche vers l'avant, accès USB-C sur le côté |
 | **GPS + Boussole Matek M10Q-5883** | **20 × 20 × 12,4** | Logement affleurant sur le dessus du fuselage (ou dos d'emplanture) à ≥ 100 mm du moteur/ESC |
 | **Récepteur ELRS RadioMaster RP1** | **13 × 11 × 3** (+ antenne T 65 mm) | Sur le côté interne du pod, sorties en V à 90° |
 | **Caméra FPV + VTX** | Caméra : **19 × 19** (micro) ou **14 × 14** (nano) | Nez du pod incliné vers l'avant (+5° vers le haut) ; aération pour VTX |
 | **Servos Empennage V (EMAX ES3352)** | **23,2 × 9,2 × 24,0** | Logement étroit dans l'arrière du pod ou directement à la base du V |
-| **Servos Ailerons (9g ou ES3352)** | **22,8 × 12,2 × 28,5** (ou 23,2 × 9,2 × 24) | Logés dans le **Tronçon 2** (y = 240–300 mm), passage de câble Ø 8 mm vers l'emplanture |
+| **Servos Ailerons (EMAX ES3352)** | **23,2 × 9,2 × 24,0** | Logés dans le **Tronçon 3** (≈ y = 420–480 mm, vers 35–45 % de corde, là où le profil fait ≥ 11 mm d'épaisseur) ; câble en gaine Ø 8 mm qui traverse les jonctions y = 400 et y = 200 jusqu'à l'emplanture (prévoir un connecteur ou un passage à la jonction y = 400) |
 | **Moteur propulsif (2212 ou 2814)** | Ø 28–35 mm, entr'axe croix **16 × 19 mm** (2212/2814) | Couple moteur arrière épaisseur **4 à 5 mm** (PLA+/PETG plein), dégagement hélice **9" (Ø 230 mm → R = 115 mm)** |
 | **Poutre arrière** | Si imprimée 3D : **Ø 24/20 mm** (ou cône 28 → 18 mm) | Dégagement de l'hélice 9" : le moteur doit être placé au-dessus de la poutre (ou poutre décalée sous l'axe moteur, ou double poutre) |
 
@@ -62,7 +62,7 @@ Ce document réunit **toutes les cotes exactes, tolérances d'impression 3D et e
 ## 4. Ordre de modélisation conseillé (SolidWorks)
 
 1. **`ORION120_Cles_Ailes.SLDPRT` (15 min) :** modéliser d'abord les 3 tubes étagés avec leur méplat de 1 mm et vérifier l'impression test.
-2. **`ORION120_Demi_Aile.SLDPRT` :** lissage SD7037 (200 → 130 mm, offset 17,5 mm, vrillage -1,5°), perçages des fourreaux, découpe aileron sur Tronçon 2 (y = 210 → 460 mm, 25 % de corde), logement servo + gaine câble, puis scission à y = 200 et 400 mm.
-3. **`ORION120_Empennage_V.SLDPRT` :** lissage NACA 0009 (130 → 80 mm sur 250 mm), découpe gouverne 30 % corde, sabot de jonction à 106° et calage -2,2°.
+2. **`ORION120_Demi_Aile.SLDPRT` :** lissage SD7037 (200 → 130 mm, offset 17,5 mm, vrillage -1,5°), perçages des fourreaux, découpe aileron sur Tronçon 3 (y = 410 → 590 mm, une seule pièce, 25 % de corde ; le Tronçon 2 reste lisse), logement servo ES3352 dans T3 + gaine câble traversant y = 400 et y = 200, puis scission à y = 200 et 400 mm.
+3. **`ORION120_Empennage_V.SLDPRT` :** lissage NACA 0009 (130 → 80 mm sur 250 mm développés le long du panneau), découpe gouverne 30 % corde, sabot de jonction à 106° et calage -2,2°.
 4. **`ORION120_Fuselage_Pod.SLDPRT` :** pod profilé intégrant rail batterie, platine Matek, logement caméra FPV, pylône moteur 2814 (dégagement hélice 9"), emplanture aile (X<sub>CG</sub> à 80 mm) et manchon poutre.
 5. **`ORION120_Assemblage_General.SLDASM` :** assembler avec masses réalistes (LW-PLA ≈ 0,55 g/cm³, PLA+ 1,24 g/cm³, composants en blocs de masse exacte) → vérifier dans *Évaluer > Propriétés de masse* que **X<sub>CG</sub> = 80 ± 3 mm** et la masse totale ≤ 1 100–1 150 g.

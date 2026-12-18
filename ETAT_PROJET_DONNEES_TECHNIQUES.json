@@ -2,7 +2,7 @@
   "projet": {
     "nom": "ORION-120",
     "auteur": "Edgar Ferat",
-    "date_etat": "2026-11-20",
+    "date_etat": "2026-12-19",
     "statut": "Phases 0-2 validees (PDR), Phase 3 CAO SolidWorks en cours, dossiers 04/05/06/07 prepares",
     "depot_git": "https://github.com/edgarferat-ux/ORION-120.git",
     "branche": "main",
@@ -51,8 +51,8 @@
       "nombre_troncons_par_demi_aile": 3,
       "longueur_unitaire_troncon_mm": 200,
       "troncon_1": "0 a 200 mm (emplanture, ancrage fuselage)",
-      "troncon_2": "200 a 400 mm (logement servo aileron, aileron 210->460 mm)",
-      "troncon_3": "400 a 600 mm (saumon avec vrillage integre)"
+      "troncon_2": "200 a 400 mm (troncon lisse sans gouverne, passage gaine cable servo aileron)",
+      "troncon_3": "400 a 600 mm (saumon avec vrillage integre, aileron y=410->590 mm en une piece, servo ES3352 vers y=420-480 mm)"
     }
   },
   "geometrie_empennage_en_v": {
@@ -63,11 +63,12 @@
     "bras_de_levier_lt_m": 0.550,
     "corde_emplanture_m": 0.130,
     "corde_saumon_m": 0.080,
-    "longueur_panneau_projetee_m": 0.250,
-    "surface_totale_developpee_m2": 0.0423,
-    "surface_horizontale_equivalente_Sh_m2": 0.0271,
-    "surface_verticale_equivalente_Sv_m2": 0.0151,
-    "ratio_surface_empennage_sur_aile_pct": 21.3,
+    "longueur_panneau_developpee_m": 0.250,
+    "surface_totale_developpee_m2": 0.0525,
+    "surface_minimale_requise_m2": 0.0423,
+    "surface_horizontale_equivalente_Sh_m2": 0.0335,
+    "surface_verticale_equivalente_Sv_m2": 0.0190,
+    "ratio_surface_empennage_sur_aile_pct": 26.5,
     "gouvernes": "Ruddervators sur 30% de la corde arriere (servos EMAX ES3352)"
   },
   "resultats_aerodynamiques": {
@@ -92,7 +93,7 @@
       "marge_statique_recommandee_pct": 12.0,
       "oswald_vlm2_inviscide": 1.022,
       "oswald_avion_retenu": 0.80,
-      "cd0_analytique_calcule": 0.0326,
+      "cd0_analytique_calcule": 0.0333,
       "cd0_parametres_retenu": 0.035,
       "vitesse_decrochage_Vs_ms": 8.99,
       "finesse_max_estimee": 11.4,
