@@ -35,7 +35,7 @@ Méthode : chaque option reçoit une note de 1 à 5 par critère, multipliée pa
 | Énergie par gramme (5) | 3 | 5 | 5 |
 | Courant disponible pour la montée (3) | 5 | 3 *(P42A : 4)* | 4 |
 | Sécurité et longévité (3) | 3 | 4 | 4 |
-| Respect MTOW ≤ 1 100 g (EX-03) (4) | 5 | 4 *(1 060–1 115 g)* | 2 *(1 205 g)* |
+| Respect MTOW ≤ 1 100 g (EX-03) (4) | 5 | 4 *(1 065–1 120 g)* | 2 *(1 210 g)* |
 | **Total** | **59** | **68** | **61** |
 
 **Retenu : Li-ion Molicel P42A en 3S1P (4 200 mAh, ou 3 000 mAh pour garder marge sous 1 100 g).** Le passage en 4S reste possible en relevant EX-03 à 1 200–1 250 g (avec moteur 2814).

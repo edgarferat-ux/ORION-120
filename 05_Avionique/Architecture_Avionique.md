@@ -127,7 +127,7 @@ Hypothèse de tension nominale : pack Li-ion 3S (11,1 V) ou 4S (14,8 V).
 | **Contrôleur de vol F405** | 5 V | 0,25 A (1,25 W) | 0,15 A (0,75 W) | BEC 5V interne |
 | **Récepteur ELRS RP1** | 5 V | 0,10 A (0,50 W) | 0,08 A (0,40 W) | BEC 5V interne |
 | **GPS + Compass M10Q** | 5 V | 0,10 A (0,50 W) | 0,06 A (0,30 W) | BEC 5V interne |
-| **4x Servos (dont 2 EMAX ES3352)** | 6 V | 2,50 A (15,0 W - manœuvre brusque) | 0,40 A (2,40 W - vol stabilisé) | **BEC Vx 6V (5A)** |
+| **4x Servos EMAX ES3352** | 6 V | 2,50 A (15,0 W - manœuvre brusque) | 0,40 A (2,40 W - vol stabilisé) | **BEC Vx 6V (5A)** |
 | **Caméra FPV** | 9 V | 0,15 A (1,35 W) | 0,12 A (1,08 W) | BEC 9V interne |
 | **VTX (Émetteur 800-1000 mW)** | 9 V | 0,80 A (7,20 W) | 0,55 A (4,95 W) | BEC 9V interne |
 | **Moteur 2814 (Croisière 12 m/s)** | VBat (11,1 V - 14,8 V) | ~25 A à 30 A (Plein gaz montée) | **~2,0 A à 2,5 A (~25 W à 30 W)** | Ligne directe batterie |

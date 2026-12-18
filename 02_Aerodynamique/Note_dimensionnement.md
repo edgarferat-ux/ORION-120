@@ -73,15 +73,15 @@ Calculée dans [`trainee_parasite.py`](scripts/trainee_parasite.py) à partir de
 | Fuselage pod + poutre arrière (PLA/LW-PLA) | 225 g | 225 g |
 | Empennage en V (LW-PLA + guignols) | 50 g | 50 g |
 | Moteur + ESC 40 A + hélice repliable | 105 g | 105 g |
-| Servos (4× EMAX ES3352 : 2 V + 2 ailerons) | 45 g | 45 g |
+| Servos (4× EMAX ES3352 : 2 V + 2 ailerons) | 50 g | 50 g |
 | Contrôleur de vol Matek F405 + GPS M10Q + RP1 | 36 g | 36 g |
 | Caméra + émetteur vidéo FPV (analogique / Walksnail) | 30 g | 30 g |
 | Câblage, visserie, colle, divers | 60 g | 60 g |
 | Batterie | 160 g (3S 3000) | 215 g (3S 4200 P42A) |
-| **Total estimé** | **1 060 g** ✅ (marge 40 g) | **1 115 g** *(+15 g sur EX-03)* |
+| **Total estimé** | **1 065 g** ✅ (marge 35 g) | **1 120 g** *(+20 g sur EX-03)* |
 
 > [!NOTE]
-> Si l'on choisit la batterie **3S1P 4200 mAh** (1 115 g) ou **4S1P 4200 mAh** (1 205 g avec moteur 2814), il faudra relever EX-03 à **1 200 g** ou **1 250 g** lors de la revue CDR. La vitesse de décrochage reste ≤ 9,4 m/s (EX-08 respectée jusqu'à 1 360 g).
+> Si l'on choisit la batterie **3S1P 4200 mAh** (1 120 g) ou **4S1P 4200 mAh** (1 210 g avec moteur 2814), il faudra relever EX-03 à **1 200 g** ou **1 250 g** lors de la revue CDR. La vitesse de décrochage reste ≤ 9,4 m/s (EX-08 respectée jusqu'à 1 360 g).
 
 ## 7. Empennage en V (Purser & Campbell) et Structure (tubes imprimés 3D)
 

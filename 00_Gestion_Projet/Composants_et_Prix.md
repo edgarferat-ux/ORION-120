@@ -9,15 +9,15 @@
 
 ## 1. Effet d'une batterie plus grosse sur ORION-120
 
-Calcul : [`scenarios_batterie.py`](../02_Aerodynamique/scripts/scenarios_batterie.py), à partir du bilan de masse actualisé (900 g hors batterie, avec clés d'ailes imprimées 3D sans carbone et avionique 10 W, CD0 = 0,035, rendement propulsion = 0,456).
+Calcul : [`scenarios_batterie.py`](../02_Aerodynamique/scripts/scenarios_batterie.py), à partir du bilan de masse actualisé (905 g hors batterie, avec clés d'ailes imprimées 3D sans carbone et avionique 10 W, CD0 = 0,035, rendement propulsion = 0,456).
 
 | Batterie (Li-ion Molicel P42A) | Énergie | Masse avion | Décrochage | Autonomie théorique | Tube PLA+ Ø14/6 (marge) | Verdict |
 |---|---|---|---|---|---|---|
-| Référence 3S1P 3000 mAh | 33 Wh | 1 060 g | 8,8 m/s | ≈ 48 min | +47 % | OK (marge 40 g sous 1 100 g) |
-| 3S1P 4200 mAh | 47 Wh | 1 115 g | 9,1 m/s | ≈ 63 min | +40 % | Dépasse 1 100 g de 15 g (tolérance CDR) |
-| 4S1P 4200 mAh | 62 Wh | 1 205 g | 9,4 m/s | ≈ 78 min | +30 % | Nécessite tolérance EX-03 ≤ 1 250 g |
-| 3S2P 8400 mAh | 93 Wh | 1 350 g | 10,0 m/s | ≈ 103 min | +16 % | Limite décrochage 10 m/s |
-| 4S2P 8400 mAh | 124 Wh | 1 485 g | 10,4 m/s | ≈ 122 min | +5 % | Hors EX-03 **et** EX-08 |
+| Référence 3S1P 3000 mAh | 33 Wh | 1 065 g | 8,8 m/s | ≈ 48 min | +47 % | OK (marge 35 g sous 1 100 g) |
+| 3S1P 4200 mAh | 47 Wh | 1 120 g | 9,1 m/s | ≈ 63 min | +40 % | Dépasse 1 100 g de 20 g (tolérance CDR) |
+| 4S1P 4200 mAh | 62 Wh | 1 210 g | 9,4 m/s | ≈ 78 min | +30 % | Nécessite tolérance EX-03 ≤ 1 250 g |
+| 3S2P 8400 mAh | 93 Wh | 1 355 g | 10,0 m/s | ≈ 103 min | +16 % | Limite décrochage 10 m/s |
+| 4S2P 8400 mAh | 124 Wh | 1 490 g | 10,4 m/s | ≈ 122 min | +5 % | Hors EX-03 **et** EX-08 |
 
 Les scénarios 4S et 3S2P incluent +20 g pour un moteur 2814 et un contrôleur 40 A.
 

@@ -22,6 +22,6 @@ Cotations de 1 à 5. **G** = gravité, **O** = probabilité d'apparition, **D** 
 |---|---|---|---|
 | Crash au premier vol | Élevée | Élevé | Fichiers d'impression prêts pour réimprimer vite, pièces de rechange, aide d'un pilote expérimenté en club |
 | Retard d'impression | Moyenne | Moyen | Imprimer d'abord les pièces les plus critiques, marge de 2 semaines dans le planning |
-| Dépassement de masse | Élevée | Élevé | Bilan de masse tenu à jour, pesée de chaque pièce, marge de 85 g |
+| Dépassement de masse | Élevée | Élevé | Bilan de masse tenu à jour, pesée de chaque pièce, marge de 80 g |
 | Dépassement de budget | Moyenne | Moyen | Suivi prévu/réel, matériel réutilisable |
 | Manque de temps (cours) | Moyenne | Élevé | Périmètre de la version 1 réduit au minimum, fonctions avancées en version 2 |

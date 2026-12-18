@@ -13,7 +13,7 @@ Prix indicatifs (fin 2026), **à mettre à jour avec les vrais prix d'achat**. C
 | Propulsion | Moteur sans balais (2212 ou 2814 900 KV si pack ≥ 4S) | 1 | 35 | |
 | Propulsion | Contrôleur moteur (ESC) 40 A BLHeli_S | 1 | 25 | |
 | Propulsion | Hélices propulsives repliables 9 pouces | 3 | 15 | |
-| Commandes | Servos : 2× EMAX ES3352 (V-tail) + 2× EMAX ES3352 (ailerons, logés dans T3) | 4 | 45 | |
+| Commandes | Servos : 2× EMAX ES3352 (V-tail) + 2× EMAX ES3352 (ailerons, logés dans T3) | 4 | 45 | ≈ 11–17 € pièce selon revendeur |
 | Avionique | Contrôleur de vol Matek F405-WING-V2 (INAV) | 1 | 48 | |
 | Avionique | Module GPS + boussole Matek M10Q-5883 | 1 | 30 | |
 | Avionique | Récepteur RadioMaster RP1 (ExpressLRS 2,4 GHz) | 1 | 18 | |

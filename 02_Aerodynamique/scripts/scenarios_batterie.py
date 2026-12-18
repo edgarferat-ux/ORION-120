@@ -2,7 +2,7 @@
 ORION-120 - Scénarios de batterie : impact sur la masse, le décrochage, l'autonomie et la structure.
 
 Réutilise parametres.py. Masse de base = bilan de masse actualisé (structure imprimée
-sans tubes carbone : ~900 g hors batterie, soit 1 060 g avec pack référence 3S 3000 mAh).
+sans tubes carbone : ~905 g hors batterie, soit 1 065 g avec pack référence 3S 3000 mAh).
 On ajoute +20 g pour le passage à un moteur 2814 + ESC 40 A dès qu'on passe en 4S ou > 1,15 kg.
 """
 import math
@@ -16,7 +16,7 @@ import parametres as p
 RESULTATS = Path(__file__).resolve().parent.parent / "resultats"
 RESULTATS.mkdir(exist_ok=True)
 
-MASSE_BASE_SANS_BATTERIE_G = 900         # airframe LW-PLA + tubes imprimés + avionique complète
+MASSE_BASE_SANS_BATTERIE_G = 905         # airframe LW-PLA + tubes imprimés + avionique complète
 SURPOIDS_MOTEUR_2814_G = 20              # moteur 2814 + contrôleur 40 A + hélice repliable 9"
 
 # (nom, énergie Wh, masse pack g, surpoids moteur g)

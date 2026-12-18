@@ -204,7 +204,7 @@ C'est ici que toute la puissance de la démarche d'ingénieur prend son sens :
 5. Insère la **Poutre arrière** et l'**Empennage en V**.
 6. **Assigner les matériaux réalistes pour calculer le poids et le centrage :**
    - Clic droit sur les pièces imprimées → **Matériau** → Attribuer une densité équivalente de **LW-PLA expansé** (≈ 0,55 g/cm³) pour l'aile/empennage et **PLA+** (1,24 g/cm³) pour les clés d'ailes et le fuselage.
-   - Insère des blocs représentant la batterie (160 à 215 g), le moteur (75 g), la Matek F405 (25 g) et les servos (4 × 10–12 g).
+   - Insère des blocs représentant la batterie (160 à 215 g), le moteur (75 g), la Matek F405 (25 g) et les servos (4 × 12,4 g, EMAX ES3352).
 7. Va dans l'onglet **Évaluer** → **Propriétés de masse** :
    - SolidWorks calcule automatiquement la **masse totale** exacte et la **position X, Y, Z du centre de gravité**.
    - Vérifie que le centre de gravité se trouve bien à **X = 80 mm ± 3 mm** en arrière du bord d'attaque d'emplanture (marge statique 12 %, conforme à notre étude XFLR5 !).
